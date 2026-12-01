@@ -14,8 +14,12 @@ import (
 	coreusage "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/usage"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/pluginapi"
 	sdktranslator "github.com/blackhiden/CLIProxyAPI/v8/sdk/translator"
+	"github.com/gin-gonic/gin"
 	"golang.org/x/net/context"
 )
+
+// WebsocketCallerScopeKey holds the frontend-authenticated scope of a WebSocket turn.
+const WebsocketCallerScopeKey = "cliproxy.websocket_caller_scope"
 
 // ExecuteStreamWithAuthManager executes a streaming request via the core auth manager.
 // This path is the only supported execution route.
@@ -419,6 +423,14 @@ func (h *BaseAPIHandler) executeStreamWithAuthManagerFormats(ctx context.Context
 		RequestAfterAuthInterceptor:  h.requestAfterAuthInterceptor(afterAuthCapture, lifecycle.requestID(), execOptions.SkipInterceptorPluginID),
 		WebSocketResponseObserver:    h.webSocketResponseObserver(lifecycle.requestID(), execOptions.SkipInterceptorPluginID),
 		ProxyURL:                     execOptions.ProxyURL,
+	}
+	if coreexecutor.DownstreamWebsocket(ctx) && execOptions.CallerScope == "" {
+		if ginCtx, ok := ctx.Value("gin").(*gin.Context); ok && ginCtx != nil {
+			value, _ := ginCtx.Get(WebsocketCallerScopeKey)
+			if scope, captured := value.(string); captured {
+				opts.WebsocketCallerScope = &scope
+			}
+		}
 	}
 	opts.Metadata = reqMeta
 	ctx = enrichContextWithSessionHierarchy(ctx, opts.Headers, req.Payload, opts.Metadata)

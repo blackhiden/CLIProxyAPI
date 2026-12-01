@@ -1,6 +1,7 @@
 package helps
 
 import (
+	"bytes"
 	"net/http"
 	"reflect"
 	"slices"
@@ -107,7 +108,16 @@ func applyPayloadConfigWithTrackedPathsForExecutorDoc(cfg *config.Config, target
 	return applyPayloadConfigWithTrackedPathsForExecutorAndAuthDoc(cfg, targetExecutor, model, protocol, fromProtocol, root, doc, original, requestedModel, requestPath, headers, nil, nil, trackedPaths...)
 }
 
+type payloadRuleHooks struct {
+	onOverride func(string)
+	onFilter   func(string)
+}
+
 func applyPayloadConfigWithTrackedPathsForExecutorAndAuthDoc(cfg *config.Config, targetExecutor, model, protocol, fromProtocol, root string, doc *ojson.Doc, original []byte, requestedModel, requestPath string, headers http.Header, auth *cliproxyauth.Auth, sourceModelIDs []string, trackedPaths ...string) (map[string]bool, bool) {
+	return applyPayloadConfigWithTrackedPathsForExecutorAndAuthDocWithHooks(cfg, targetExecutor, model, protocol, fromProtocol, root, doc, original, requestedModel, requestPath, headers, auth, sourceModelIDs, payloadRuleHooks{}, trackedPaths...)
+}
+
+func applyPayloadConfigWithTrackedPathsForExecutorAndAuthDocWithHooks(cfg *config.Config, targetExecutor, model, protocol, fromProtocol, root string, doc *ojson.Doc, original []byte, requestedModel, requestPath string, headers http.Header, auth *cliproxyauth.Auth, sourceModelIDs []string, hooks payloadRuleHooks, trackedPaths ...string) (map[string]bool, bool) {
 	payloadConfigEvaluations.Add(1)
 	touched := make(map[string]bool)
 	if doc == nil || doc.Len() == 0 {
@@ -346,6 +356,9 @@ func applyPayloadConfigWithTrackedPathsForExecutorAndAuthDoc(cfg *config.Config,
 							mutated = true
 						}
 						if applied {
+							if hooks.onOverride != nil {
+								hooks.onOverride(resolvedPath)
+							}
 							noteRuleWrite(resolvedPath)
 						}
 					}
@@ -372,6 +385,9 @@ func applyPayloadConfigWithTrackedPathsForExecutorAndAuthDoc(cfg *config.Config,
 							mutated = true
 						}
 						if applied {
+							if hooks.onOverride != nil {
+								hooks.onOverride(resolvedPath)
+							}
 							noteRuleWrite(resolvedPath)
 						}
 					}
@@ -401,6 +417,9 @@ func applyPayloadConfigWithTrackedPathsForExecutorAndAuthDoc(cfg *config.Config,
 					resolvedPaths := resolvePayloadRulePathsDoc(doc, fullPath)
 					for idx := len(resolvedPaths) - 1; idx >= 0; idx-- {
 						resolvedPath := resolvedPaths[idx]
+						if hooks.onFilter != nil {
+							hooks.onFilter(resolvedPath)
+						}
 						existed := doc.Get(resolvedPath).Exists()
 						if errDel := doc.Delete(resolvedPath); errDel != nil {
 							continue
@@ -671,7 +690,7 @@ func payloadNotExistConditionsMatchDoc(doc *ojson.Doc, root string, paths []stri
 
 func payloadPathMatchesValueDoc(doc *ojson.Doc, path string, value any) bool {
 	for _, resolvedPath := range resolvePayloadRulePathsDoc(doc, path) {
-		result := doc.Get(resolvedPath)
+		result := payloadGetPathDoc(doc, resolvedPath)
 		if !result.Exists() {
 			continue
 		}
@@ -684,7 +703,7 @@ func payloadPathMatchesValueDoc(doc *ojson.Doc, path string, value any) bool {
 
 func payloadPathExistsDoc(doc *ojson.Doc, path string) bool {
 	for _, resolvedPath := range resolvePayloadRulePathsDoc(doc, path) {
-		result := doc.Get(resolvedPath)
+		result := payloadGetPathDoc(doc, resolvedPath)
 		if result.Exists() && result.Type != ojson.Null {
 			return true
 		}
@@ -694,7 +713,7 @@ func payloadPathExistsDoc(doc *ojson.Doc, path string) bool {
 
 func payloadPathMatchesValue(payload []byte, path string, value any) bool {
 	for _, resolvedPath := range resolvePayloadRulePaths(payload, path) {
-		result := ojson.GetBytesNoCopy(payload, resolvedPath)
+		result := payloadGetPathBytes(payload, resolvedPath)
 		if !result.Exists() {
 			continue
 		}
@@ -707,7 +726,7 @@ func payloadPathMatchesValue(payload []byte, path string, value any) bool {
 
 func payloadPathExists(payload []byte, path string) bool {
 	for _, resolvedPath := range resolvePayloadRulePaths(payload, path) {
-		result := ojson.GetBytesNoCopy(payload, resolvedPath)
+		result := payloadGetPathBytes(payload, resolvedPath)
 		if result.Exists() && result.Type != ojson.Null {
 			return true
 		}
@@ -716,6 +735,9 @@ func payloadPathExists(payload []byte, path string) bool {
 }
 
 func payloadResultEquals(result ojson.Result, value any) bool {
+	if eq, handled := payloadResultEqualsFast(result, value); handled {
+		return eq
+	}
 	actual, ok := normalizedPayloadResult(result)
 	if !ok {
 		return false
@@ -751,7 +773,7 @@ func normalizedPayloadValue(value any) (any, bool) {
 }
 
 func normalizedPayloadJSON(data []byte) (any, bool) {
-	if len(strings.TrimSpace(string(data))) == 0 {
+	if len(bytes.TrimSpace(data)) == 0 {
 		return nil, false
 	}
 	var out any
@@ -1118,18 +1140,6 @@ func splitPayloadLogical(query, operator string) []string {
 	}
 	parts = append(parts, strings.TrimSpace(query[start:]))
 	return parts
-}
-
-func payloadQueryTermMatches(item ojson.Result, term string) bool {
-	term = strings.TrimSpace(term)
-	if term == "" || item.Raw == "" {
-		return false
-	}
-	wrapped := make([]byte, 0, len(item.Raw)+2)
-	wrapped = append(wrapped, '[')
-	wrapped = append(wrapped, item.Raw...)
-	wrapped = append(wrapped, ']')
-	return ojson.GetBytesNoCopy(wrapped, "#("+term+")").Exists()
 }
 
 func removeToolTypeFromPayloadWithRootDoc(doc *ojson.Doc, root string, toolType string) bool {
