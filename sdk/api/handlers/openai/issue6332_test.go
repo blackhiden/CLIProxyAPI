@@ -15,7 +15,6 @@ import (
 	"time"
 
 	"github.com/MoeForge/moego/ojson"
-	"github.com/gin-gonic/gin"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/api/middleware"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/cache"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
@@ -28,7 +27,7 @@ import (
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/usage"
 	sdkconfig "github.com/blackhiden/CLIProxyAPI/v8/sdk/config"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/pluginapi"
-
+	"github.com/gin-gonic/gin"
 )
 
 type issue6332Capture struct {

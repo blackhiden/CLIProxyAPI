@@ -18,7 +18,6 @@ import (
 	"github.com/MoeForge/moego/json"
 	"github.com/MoeForge/moego/ojson"
 	"github.com/MoeForge/moego/regexp"
-	"github.com/gin-gonic/gin"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/client/codex/optimize-multi-agent-v2"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/clienterror"
 	. "github.com/blackhiden/CLIProxyAPI/v8/internal/constant"
@@ -29,7 +28,7 @@ import (
 	sdkaccess "github.com/blackhiden/CLIProxyAPI/v8/sdk/access"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/api/handlers"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/usage"
-
+	"github.com/gin-gonic/gin"
 )
 
 func writeResponsesSSEChunk(w io.Writer, chunk []byte) error {

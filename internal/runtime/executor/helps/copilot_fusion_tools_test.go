@@ -5,8 +5,8 @@ import (
 	"testing"
 
 	"github.com/MoeForge/moego/ojson"
-	"github.com/google/uuid"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/translator"
+	"github.com/google/uuid"
 )
 
 func TestFusionDraftToolProjection(t *testing.T) {

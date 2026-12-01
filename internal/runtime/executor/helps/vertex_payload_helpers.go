@@ -5,7 +5,6 @@ import (
 	"strings"
 
 	"github.com/MoeForge/moego/ojson"
-
 )
 
 func shouldStripVertexToolCallIDs(sourceFormat string) bool {

@@ -13,12 +13,12 @@ import (
 	"time"
 
 	"github.com/MoeForge/moego/ojson"
-	"github.com/gin-gonic/gin"
-	"github.com/gorilla/websocket"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/auth/copilot"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/api/handlers"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/api/handlers/openai"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executionregistry"
+	"github.com/gin-gonic/gin"
+	"github.com/gorilla/websocket"
 )
 
 type fusionHomeDispatch []byte

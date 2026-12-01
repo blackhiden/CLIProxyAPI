@@ -7,7 +7,6 @@ import (
 	"github.com/MoeForge/moego/regexp"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/signature"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/util"
-
 )
 
 func TestConvertOpenAIRequestToAntigravitySkipsEmptyTextPartsWithoutNulls(t *testing.T) {

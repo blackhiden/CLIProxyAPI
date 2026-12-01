@@ -13,7 +13,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/google/uuid"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/registry"
 	translatorcommon "github.com/blackhiden/CLIProxyAPI/v8/internal/translator/common"
@@ -22,6 +21,7 @@ import (
 	sdkconfig "github.com/blackhiden/CLIProxyAPI/v8/sdk/config"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/httptransport"
 	sdktranslator "github.com/blackhiden/CLIProxyAPI/v8/sdk/translator"
+	"github.com/google/uuid"
 )
 
 type issue7749ContextKey struct{}

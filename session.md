@@ -82,8 +82,15 @@ release into `main` per `docs/merge-upstream.md`.
 - The `cpauk` submodule working tree advanced to `e3362fe5` (`fix: docker version`) with staged
   changes during this session, from work unrelated to the merge. The superproject pointer was left
   at `e3c0d89f` and the submodule was not modified, committed, or reset.
+- The `frontend` submodule has an in-progress merge (`MERGE_HEAD` created 21:06, `UU src/App.tsx`)
+  started by a concurrent process during this session. The superproject pointer was left at
+  `aa34831d`; the submodule merge was not touched.
 - `TestServiceHeartbeatFailoverDoesNotDrainBlockingScope` is flaky on upstream code; it is not a
   merge regression.
+- The module-path rewrite reordered imports in 19 files (and 56 merge-touched files were already
+  unformatted before this sync). A follow-up `style: gofmt import blocks after module path rewrite`
+  commit on `dev` makes every merge-touched Go file `gofmt`-clean. It landed after the `v8.1.11`
+  tag, so the tag itself still carries the pre-format import order; the next release includes it.
 
 ---
 

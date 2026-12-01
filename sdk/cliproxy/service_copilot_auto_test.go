@@ -16,7 +16,6 @@ import (
 	"time"
 
 	"github.com/MoeForge/moego/ojson"
-	"github.com/gin-gonic/gin"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/api"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/auth/copilot"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/registry"
@@ -25,6 +24,7 @@ import (
 	coreauth "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
 	cliproxyexecutor "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executor"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/config"
+	"github.com/gin-gonic/gin"
 )
 
 const (

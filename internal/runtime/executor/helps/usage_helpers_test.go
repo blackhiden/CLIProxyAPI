@@ -15,8 +15,6 @@ import (
 	"time"
 
 	"github.com/MoeForge/moego/ojson"
-	"github.com/gin-gonic/gin"
-	"github.com/google/uuid"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/clienterror"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/logging"
@@ -27,6 +25,8 @@ import (
 	cliproxyexecutor "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executor"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/usage"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/pluginapi"
+	"github.com/gin-gonic/gin"
+	"github.com/google/uuid"
 )
 
 func TestParseOpenAIUsageChatCompletions(t *testing.T) {

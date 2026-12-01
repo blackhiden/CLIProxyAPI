@@ -8,7 +8,6 @@ import (
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/thinking"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/translator/common"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/util"
-
 )
 
 var antigravityClaude55Model = regexp.MustCompile(`^(?:(?:claude-)?(?:opus|sonnet)-5-5(?:-(?:low|medium|high|xhigh|max|reasoning))?(?:-[0-9]{8})?(?:\[[^\[\]]+\])?|fable-[a-z0-9][a-z0-9._-]*(?:\[[^\[\]]+\])?)$`)

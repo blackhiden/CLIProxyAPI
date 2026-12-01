@@ -6,11 +6,11 @@ import (
 	"sync/atomic"
 
 	"github.com/MoeForge/moego/ojson"
-	"github.com/google/uuid"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/cache"
 	translatorcommon "github.com/blackhiden/CLIProxyAPI/v8/internal/translator/common"
 	cliproxyexecutor "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executor"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/translator"
+	"github.com/google/uuid"
 )
 
 // CopilotTurnInput distinguishes real user turns from user envelopes carrying

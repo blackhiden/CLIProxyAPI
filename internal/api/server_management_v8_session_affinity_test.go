@@ -10,12 +10,12 @@ import (
 	"time"
 
 	"github.com/MoeForge/moego/json"
-	"github.com/gin-gonic/gin"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/api/handlers/management"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/api/handlers/managementv8"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	coreauth "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
 	cliproxyexecutor "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executor"
+	"github.com/gin-gonic/gin"
 )
 
 func TestManagementV8SessionAffinityRelease(t *testing.T) {

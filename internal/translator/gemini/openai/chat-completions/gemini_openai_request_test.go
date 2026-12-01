@@ -9,7 +9,6 @@ import (
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/signature"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/thinking"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/util"
-
 )
 
 func TestConvertOpenAIRequestToGemini_StripsTrailingAssistantPrefill(t *testing.T) {

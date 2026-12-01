@@ -9,10 +9,10 @@ import (
 	"testing"
 	"testing/synctest"
 
-	"github.com/google/uuid"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/auth/copilot"
 	cliproxyexecutor "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executor"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/translator"
+	"github.com/google/uuid"
 )
 
 func TestCopilotToolRetryConcurrent(t *testing.T) {

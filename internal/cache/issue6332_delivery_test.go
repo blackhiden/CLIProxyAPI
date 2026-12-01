@@ -11,7 +11,6 @@ import (
 	"time"
 
 	"github.com/MoeForge/moego/ojson"
-	"github.com/gin-gonic/gin"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/api/middleware"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/cache"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
@@ -23,6 +22,7 @@ import (
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/api/handlers/openai"
 	cliproxyauth "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
 	sdkconfig "github.com/blackhiden/CLIProxyAPI/v8/sdk/config"
+	"github.com/gin-gonic/gin"
 )
 
 func TestIssue6332ReplayCommitPrecedesCompletion(t *testing.T) {

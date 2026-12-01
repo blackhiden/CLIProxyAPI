@@ -18,10 +18,10 @@ import (
 	"github.com/MoeForge/moego/base64"
 	"github.com/MoeForge/moego/json"
 
-	"github.com/gin-gonic/gin"
 	baseauth "github.com/blackhiden/CLIProxyAPI/v8/internal/auth"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/auth/codex"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/auth/copilot"
+	"github.com/gin-gonic/gin"
 )
 
 // PostAuthHook defines a function that is called after an Auth record is created

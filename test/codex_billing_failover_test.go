@@ -9,8 +9,6 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/gin-gonic/gin"
-	"github.com/gorilla/websocket"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/registry"
 	runtimeexecutor "github.com/blackhiden/CLIProxyAPI/v8/internal/runtime/executor"
@@ -18,6 +16,8 @@ import (
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/api/handlers"
 	openaihandlers "github.com/blackhiden/CLIProxyAPI/v8/sdk/api/handlers/openai"
 	cliproxyauth "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
+	"github.com/gin-gonic/gin"
+	"github.com/gorilla/websocket"
 )
 
 func TestCodexResponsesBillingErrorFailsOverFromAPIKeyToOAuth(t *testing.T) {

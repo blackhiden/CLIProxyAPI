@@ -6,8 +6,8 @@ import (
 	"sync/atomic"
 
 	"github.com/MoeForge/moego/ojson"
-	"github.com/google/uuid"
 	cliproxyexecutor "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executor"
+	"github.com/google/uuid"
 )
 
 // A Chat assistant can echo the text and calls of a Claude message, but cannot

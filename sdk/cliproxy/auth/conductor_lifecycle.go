@@ -9,9 +9,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/google/uuid"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/auth/copilot"
 	internalconfig "github.com/blackhiden/CLIProxyAPI/v8/internal/config"
+	"github.com/google/uuid"
 	log "github.com/sirupsen/logrus"
 )
 

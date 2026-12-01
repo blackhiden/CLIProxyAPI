@@ -8,8 +8,8 @@ import (
 	"testing"
 
 	"github.com/MoeForge/moego/ojson"
-	"github.com/google/uuid"
 	cliproxyauth "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
+	"github.com/google/uuid"
 )
 
 func TestAntigravityAgentEnvelopeStickyUsedClaudeFlags(t *testing.T) {

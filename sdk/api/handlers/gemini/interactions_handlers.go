@@ -8,13 +8,12 @@ import (
 	"strings"
 
 	"github.com/MoeForge/moego/ojson"
-	"github.com/gin-gonic/gin"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/clienterror"
 	. "github.com/blackhiden/CLIProxyAPI/v8/internal/constant"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/interfaces"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/util"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/api/handlers"
-
+	"github.com/gin-gonic/gin"
 )
 
 const interactionsAgentAuthSelectionModel = "gemini-2.5-flash"

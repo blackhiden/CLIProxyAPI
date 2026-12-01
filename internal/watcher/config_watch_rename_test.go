@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fsnotify/fsnotify"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
+	"github.com/fsnotify/fsnotify"
 )
 
 func testConfigYAML(port int, authDir string) string {

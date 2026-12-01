@@ -11,7 +11,6 @@ import (
 	"time"
 
 	"github.com/MoeForge/moego/json"
-	"github.com/gin-gonic/gin"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/auth/antigravity"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/auth/claude"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/auth/devin"
@@ -21,6 +20,7 @@ import (
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	coreauth "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
 	cliproxyexecutor "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executor"
+	"github.com/gin-gonic/gin"
 )
 
 type roundTripFunc func(*http.Request) (*http.Response, error)

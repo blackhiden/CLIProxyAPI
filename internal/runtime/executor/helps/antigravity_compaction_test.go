@@ -8,7 +8,6 @@ import (
 	"github.com/MoeForge/moego/json"
 	"github.com/MoeForge/moego/ojson"
 	cliproxyexecutor "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executor"
-
 )
 
 func TestAntigravityCompactionSealAndUnseal(t *testing.T) {

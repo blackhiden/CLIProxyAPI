@@ -24,10 +24,10 @@ import (
 	"time"
 
 	"github.com/MoeForge/moego/json"
-	"github.com/google/uuid"
-	"github.com/redis/go-redis/v9"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/pluginstore"
+	"github.com/google/uuid"
+	"github.com/redis/go-redis/v9"
 )
 
 func TestAuthDispatchRequestIncludesCount(t *testing.T) {
