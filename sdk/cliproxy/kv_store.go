@@ -1,6 +1,7 @@
 package cliproxy
 
 import (
+	"github.com/blackhiden/CLIProxyAPI/v8/internal/cache"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/home"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/kvstore"
@@ -8,6 +9,7 @@ import (
 )
 
 func (s *Service) applyKVStoreConfig(cfg *config.Config) {
+	cache.SetThoughtSignatureTTL(cfg.EffectiveThoughtSignatureTTL())
 	if s == nil {
 		if errShutdown := kvstore.ShutdownLocal(); errShutdown != nil {
 			log.Errorf("failed to shutdown local kv store: %v", errShutdown)
