@@ -9,6 +9,70 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v8.1.11] - 2026-12-01
+
+### Added / changed (from upstream sync)
+
+- **Antigravity**: align Hub 2.36.0 / aicode v1alpha protocol, control plane, and cross-tenant
+  isolation; complete Hub 2.36.0 v2 parity; align OAuth, model catalogs, and protocol
+  translations; validate `antigravity.aicode-endpoint-mode`, `tos-pause-window`, and
+  `connection-pool.idle-conn-timeout`.
+- **Copilot**: add Fusion tiers replacing the Auto model, auto model routing, home catalog
+  snapshots for fusion routing, idempotent fusion tool continuations, and credential/route
+  failover for auto routing.
+- **Gemini / Vertex**: add `allow-vertex-signatures` for Vertex-backed relays, accept
+  out-of-order parallel tool results, preserve OpenAI chat tool call IDs and strip them on
+  Vertex, and skip strict function-call pairing validation on `countTokens`.
+- **Claude / Codex**: stream tool call arguments incrementally in OpenAI chat completions,
+  restore assistant message phases when replaying Claude text history, preserve pre-send
+  classification for definite file claim failures, and classify zero-byte refresh failures as
+  pre-send.
+- **Sessions / management**: preserve LCP session lineage on retryable failure, stabilize
+  compaction IDs, add the v8 `DELETE /routing/session-affinity` endpoint, and apply
+  per-credential model aliases immediately on field patch.
+- **Translators / payloads**: disambiguate colliding tool call IDs across Gemini and Claude
+  paths, preserve upstream Gemini `functionCall.id`, keep unnamed Claude stream continuations
+  merged, and eliminate large base64 allocation amplification.
+- **Plugin host**: propagate cancellation during model stream bootstrap, reconcile stream
+  delivery and post-terminal disconnect usage, and preserve per-turn caller scope for home
+  dispatch.
+
+### Upstream merge
+
+- Merged `upstream/main` at `5a7bc0623` into `dev`: 40 commits, 420 files changed
+  (+124,033 / -4,982) between the previous sync point `dbe641f28` and the upstream head.
+- 48 conflicted files. 48 import-block hunks were resolved mechanically by keeping upstream's
+  import list with the fork module path (`github.com/blackhiden/CLIProxyAPI/v8`); the two
+  remaining code hunks kept both sides: `verificationMaxOutputTokens` alongside upstream's
+  cross-account failover helpers in `conductor_execution.go`, and `SetQuotaBackoffConfig`
+  alongside upstream's Antigravity TOS refresh reschedule in `conductor_cooldown.go`.
+- New upstream files that imported `github.com/router-for-me/CLIProxyAPI/v8` were rewritten to
+  the fork module path (110 files).
+
+### Preserved (fork-specific)
+
+- All 14 preservation items remain intact: RESP error on disabled management, TCP keep-alive,
+  30s version-check timeout, OAuth "Do Not Use Proxy" toggle and result modal, Live Flow and
+  `/live-flow/ws`, cpauk full own-event request logs, `access.api-key-names`, per-model
+  credential verification, configurable request timeout, false-update-notification fix,
+  direct-connection controls, fork compose image default, locale structure, and rebuilt
+  management bundle.
+- The OAuth proxy toggle now reaches the handlers through upstream's
+  `oauthSessionProxyURLFromContext` funnel, which calls the fork's `oauthProxyOverride` first.
+
+### Validation
+
+- Server build and `gofmt` check passed; `go vet ./...` reports only two pre-existing upstream
+  lock-copy warnings.
+- Full `go test ./... -count=1 -p 4`: 111 packages pass. `sdk/cliproxy` fails only
+  `TestServiceHeartbeatFailoverDoesNotDrainBlockingScope`, a timing-sensitive test that also
+  fails intermittently on pristine `upstream/main` `5a7bc0623` (1 of 5 runs there, 1 of 5 runs
+  here).
+- Targeted preservation tests pass: RESP error contract, Live Flow hub, OAuth proxy override,
+  and `access.api-key-names` v8 persistence.
+
+---
+
 ## [v8.1.3] - 2026-11-23
 
 ### Added / changed (from upstream sync)

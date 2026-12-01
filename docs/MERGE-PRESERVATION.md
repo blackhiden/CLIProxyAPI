@@ -31,7 +31,7 @@
 | 5 | Locale files restructured to top-level sections | `frontend/src/i18n/locales/{en,zh-CN,zh-TW,ru}.json` | Submodule content | submodule pointer overwrite / upstream submodule merge |
 | 6 | Rebuilt static management bundle | `static/management.html` | Generated artifact | stale artifact shipped by upstream replaces it |
 | 7 | Compose defaults to the fork image | `docker-compose.yml`, `docker-compose.cluster.yml` | Deployment config | upstream merge restores `eceasy/cli-proxy-api:latest`, so deployments silently lose items 1–6 |
-| 8 | OAuth "Do Not Use Proxy" toggle (default checked) | `internal/api/handlers/management/auth_files_provider_oauth.go`, `internal/api/handlers/management/auth_files.go`, `internal/auth/kimi/kimi.go`, `internal/api/handlers/management/oauth_no_proxy_test.go`, `frontend/src/pages/OAuthPage.tsx`, `frontend/src/services/api/oauth.ts`, `frontend/src/pages/OAuthPage.module.scss`, `frontend/src/i18n/locales/{en,zh-CN,zh-TW,ru}.json`, `static/management.html` | Go source + Submodule content + Generated artifact | conflict resolution reverts handlers to `New*Auth(cfg)`; submodule pointer overwrite; stale upstream bundle replaces the checkbox |
+| 8 | OAuth "Do Not Use Proxy" toggle (default checked) | `internal/api/handlers/management/auth_files_provider_oauth.go`, `internal/api/handlers/management/auth_files_v8.go`, `internal/api/handlers/management/auth_files.go`, `internal/auth/kimi/kimi.go`, `internal/api/handlers/management/oauth_no_proxy_test.go`, `frontend/src/pages/OAuthPage.tsx`, `frontend/src/services/api/oauth.ts`, `frontend/src/pages/OAuthPage.module.scss`, `frontend/src/i18n/locales/{en,zh-CN,zh-TW,ru}.json`, `static/management.html` | Go source + Submodule content + Generated artifact | conflict resolution reverts handlers to `New*Auth(cfg)`; drops the `oauthProxyOverride` call from `oauthSessionProxyURLFromContext`; submodule pointer overwrite; stale upstream bundle replaces the checkbox |
 | 9 | OAuth results shown as a manually-dismissed modal (not toasts) | `frontend/src/components/common/OAuthResultModal.tsx`, `frontend/src/pages/OAuthPage.tsx`, `frontend/src/styles/components.scss`, `frontend/tests/oauthResultModal.test.ts` | Submodule content | conflict resolution restores `showNotification(...)` calls; submodule pointer overwrite; stale upstream bundle replaces the modal |
 | 10 | **Live Flow feature (persistent)** | `internal/api/flowviz.go`, `internal/api/flowviz_test.go`, `internal/api/flowviz_bench_test.go`, `internal/api/flowviz_conversation_recovery_test.go`, `internal/api/server.go`, `internal/config/config.go`, `internal/config/config_normalization.go`, `internal/config/config_load.go`, `config.yaml`, `config.example.yaml` | Go source + Config | conflict resolution removes feature; upstream removes flowviz files; config key renamed/removed |
 | 11 | **cpauk full own-event request logs (persistent)** | `cpauk/internal/api/key_viewer_request_events.go`, `cpauk/internal/api/test/key_viewer_request_events_test.go`, `cpauk/docs/MERGE-PRESERVATION.md`, `cpauk/docs/{SPECIFICATION,CONFIGURATION}.md` | Submodule code + tests + docs | submodule pointer update or upstream merge restores request-log redaction |
@@ -457,14 +457,23 @@ newCodexOAuthService = func(cfg *config.Config, proxyURL string) codexOAuthServi
 
 ```bash
 # Go side
-grep -n 'oauthProxyOverride' internal/api/handlers/management/auth_files_provider_oauth.go   # helper + 5 handler call sites
+grep -n 'oauthProxyOverride' internal/api/handlers/management/auth_files_provider_oauth.go   # helper definition
+grep -n 'oauthProxyOverride' internal/api/handlers/management/auth_files_v8.go               # funnel call in oauthSessionProxyURLFromContext
+grep -c 'oauthSessionProxyURLFromContext(c)' internal/api/handlers/management/*.go           # expect >= 6 handler call sites
 grep -n 'NewKimiAuthWithProxyURL' internal/auth/kimi/kimi.go
-grep -n 'codex.NewCodexAuthWithProxyURL' internal/api/handlers/management/auth_files.go
 go test ./internal/api/handlers/management/ -run TestOAuthProxyOverride -count=1
 
 # Served bundle (repo root) — checkbox must be in the built artifact
 grep -c 'do_not_use_proxy' static/management.html   # expect >= 1
 ```
+
+Since the 2026-12-01 upstream sync, upstream routes every OAuth handler through
+`oauthSessionProxyURLFromContext(c)` (in `auth_files_v8.go`), which returns the fork's
+`oauthProxyOverride(c)` value first and otherwise the session proxy URL. The handlers then
+build their auth services from `h.oauthConfigWithProxy(sessionProxyURL)` and the
+`*WithProxyURL` constructors, so the toggle still bypasses the configured proxy without
+per-handler `oauthProxyOverride` calls. Keep the funnel call in
+`oauthSessionProxyURLFromContext`; do not restore per-handler overrides.
 
 If the Go-side greps fail, reapply the handler/factory changes above. If the
 bundle grep fails, the merge brought in upstream's stale `management.html` —
@@ -743,7 +752,8 @@ Run all of these after every upstream merge; all must pass:
 grep -n 'ERR remote management disabled' internal/api/redis_queue_protocol.go
 grep -n 'enableAcceptedKeepAlive' internal/api/protocol_multiplexer.go        # comment + helper + call
 grep -n 'http.Client{Timeout: 30' internal/api/handlers/management/config_basic.go
-grep -n 'oauthProxyOverride' internal/api/handlers/management/auth_files_provider_oauth.go  # helper + 5 handler call sites (item 8)
+grep -n 'oauthProxyOverride' internal/api/handlers/management/auth_files_provider_oauth.go  # helper definition (item 8)
+grep -n 'oauthProxyOverride' internal/api/handlers/management/auth_files_v8.go              # funnel call (item 8)
 grep -n '"access.api-key-names"' internal/config/config_v8.go                                # v8 path mapping (item 12)
 grep -n 'pruneV8APIKeyNames' internal/config/config_v8.go                                    # v8 prune helper (item 12)
 
@@ -822,6 +832,14 @@ the merge.
   was completed by combining upstream's `memberField` wrapper with the fork's direct-connection
   control and `savedProxyUrl` preservation; the final pointer is `3923fa80` and
   `static/management.html` was rebuilt from it. All 14 preservation items were re-verified.
+- **2026-12-01** — Recorded the upstream `5a7bc0623` sync (40 commits, 420 files). All 48 conflicts
+  were import blocks except two code hunks, which kept both sides (`verificationMaxOutputTokens`
+  plus upstream's cross-account failover helpers; `SetQuotaBackoffConfig` plus upstream's
+  Antigravity TOS refresh reschedule). Upstream now funnels every OAuth handler through
+  `oauthSessionProxyURLFromContext`, so item 8's `oauthProxyOverride` is called from that funnel
+  instead of per handler; §3.8 and the §4 checklist were updated accordingly. The `frontend` and
+  `cpauk` submodule pointers were untouched by the merge, and `static/management.html` was not
+  replaced. All 14 preservation items were re-verified.
 
 ---
 

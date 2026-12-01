@@ -68,7 +68,7 @@ def registration_result(cap: Capability, lang: str) -> str:
         f'"Name":{json.dumps(pid)},'
         '"Version":"0.1.0",'
         '"Author":"router-for-me",'
-        '"GitHubRepository":"https://github.com/router-for-me/CLIProxyAPI",'
+        '"GitHubRepository":"https://github.com/blackhiden/CLIProxyAPI",'
         f'"Logo":"https://example.invalid/{pid}.png",'
         '"ConfigFields":[]'
         "},"
