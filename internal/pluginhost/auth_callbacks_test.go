@@ -1070,7 +1070,7 @@ func TestHostAuthModelsCallbackReturnsAllCredentialsIncludingConfigBacked(t *tes
 				Name:             "catalog-filter",
 				Version:          "1.0.0",
 				Author:           "test",
-				GitHubRepository: "https://github.com/router-for-me/CLIProxyAPI",
+				GitHubRepository: "https://github.com/blackhiden/CLIProxyAPI",
 			},
 			Capabilities: pluginapi.Capabilities{
 				ResponseInterceptor: responseInterceptorFunc{

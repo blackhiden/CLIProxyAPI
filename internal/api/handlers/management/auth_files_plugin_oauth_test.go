@@ -432,7 +432,7 @@ func TestV8PluginMultiPortalOAuthListLoginPollAndRelogin(t *testing.T) {
 			Name:             "OMC ZCode OAuth",
 			Version:          "1.0.0",
 			Author:           "test",
-			GitHubRepository: "https://github.com/router-for-me/CLIProxyAPI",
+			GitHubRepository: "https://github.com/blackhiden/CLIProxyAPI",
 		},
 		Capabilities: pluginapi.Capabilities{
 			AuthProvider: &testAuthProvider{
@@ -547,7 +547,7 @@ func TestV8PluginMultiPortalOAuthListLoginPollAndRelogin(t *testing.T) {
 			Name:             "OMC ZCode OAuth",
 			Version:          "1.0.0",
 			Author:           "test",
-			GitHubRepository: "https://github.com/router-for-me/CLIProxyAPI",
+			GitHubRepository: "https://github.com/blackhiden/CLIProxyAPI",
 		},
 		Capabilities: pluginapi.Capabilities{
 			AuthProvider: &testAuthProvider{
@@ -1021,7 +1021,7 @@ func TestListPluginsExposesOAuthProviderEntriesWithFallbackAndSanitization(t *te
 			Name:             "OMC ZCode OAuth",
 			Version:          "1.0.0",
 			Author:           "test",
-			GitHubRepository: "https://github.com/router-for-me/CLIProxyAPI",
+			GitHubRepository: "https://github.com/blackhiden/CLIProxyAPI",
 			Logo:             "https://default.example/logo.svg?x=1&y=2",
 		},
 		Capabilities: pluginapi.Capabilities{

@@ -139,7 +139,7 @@ func exampleRegistration() registration {
 			Name:             "example-frontend-auth-exclusive-go",
 			Version:          "0.1.0",
 			Author:           "router-for-me",
-			GitHubRepository: "https://github.com/router-for-me/CLIProxyAPI",
+			GitHubRepository: "https://github.com/blackhiden/CLIProxyAPI",
 			Logo:             "https://example.invalid/example-frontend-auth-exclusive-go.png",
 			ConfigFields:     []pluginapi.ConfigField{},
 		},
