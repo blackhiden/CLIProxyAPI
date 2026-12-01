@@ -1,3 +1,92 @@
+# Session: Upstream Sync and v8.1.11 Release
+
+**Date:** 2026-12-01
+**Status:** `upstream/main` merged into `dev`; Git Flow release `8.1.11` prepared
+
+## Objective
+
+Synchronize `upstream/main` into `dev`, preserve all fork-specific features, and finalize a Git Flow
+release into `main` per `docs/merge-upstream.md`.
+
+## Upstream reference
+
+- `upstream/main` = `5a7bc06238d87b834ea1ff7b9e54e725daafd409`
+  (`fix(pluginhost): propagate cancellation during model stream bootstrap`).
+- 40 upstream commits; 420 files changed (+124,033 / -4,982) between the previous sync point
+  `dbe641f28` and the new upstream head.
+
+## Merge results
+
+- Root merge commit: `c786068e39740d5e32e0a74134c99fb7d2b38a86`, parents `20dcc5233` (pre-merge
+  `dev`) and `5a7bc0623` (upstream).
+- 48 conflicted files, 50 conflict hunks:
+  - 48 hunks were import blocks. Each was resolved by keeping upstream's import list (which adds
+    the new packages: `internal/auth/antigravity`, `internal/auth/copilot`, `internal/misc`,
+    `internal/signature`, `internal/thinking`, `sdk/cliproxy/session`, `internal/api/handlers/managementv8`,
+    `internal/translator/antigravity/gemini`, `internal/translator/codex/gemini`, `moego/ojson`,
+    `moego/base64`, `google/uuid`, `gin`, `logrus`, `x/net/idna`) rewritten to the fork module path
+    `github.com/blackhiden/CLIProxyAPI/v8`, plus any fork-only import upstream did not have.
+  - `sdk/cliproxy/auth/conductor_execution.go`: kept both sides — the fork's
+    `verificationMaxOutputTokens` (per-model credential verification) and upstream's
+    `isCrossAccountFailoverAttempt` / `setCrossAccountFailoverMetadata`.
+  - `sdk/cliproxy/auth/conductor_cooldown.go`: kept both statements — the fork's
+    `SetQuotaBackoffConfig(&cfg.QuotaBackoff)` and upstream's Antigravity TOS refresh reschedule.
+- 110 newly added upstream files imported `github.com/router-for-me/CLIProxyAPI/v8`; all were
+  rewritten to the fork module path. The only remaining `router-for-me` references in Go sources are
+  the upstream logo/registry URLs and the v7 import-boundary regex in
+  `internal/translator/interactions/import_boundary_test.go`.
+- `cmd/fetch_antigravity_models/main.go` was rewritten upstream (single-credential catalog export);
+  the merge took upstream's body and the fork-only imports that no longer applied were dropped.
+- `frontend` (`aa34831d`) and `cpauk` (`e3c0d89f`) submodule pointers were not touched by the merge;
+  `static/management.html` was not replaced.
+
+## Preservation verification (all pass)
+
+- RESP error before close (`ERR remote management disabled`), TCP keep-alive
+  (`enableAcceptedKeepAlive` x3), 30s version-check timeout, `oauthProxyOverride`,
+  `access.api-key-names` mapping/pruning, Live Flow config/server/route (`CPAForkLiveFlowEnabled`,
+  `cpa-fork-liveflow-enabled`, 5 `flowviz*.go` files), fork compose image, request-timeout config
+  paths, per-model credential verification (`verificationMaxOutputTokens`, v8
+  `/credentials/verify`), and served bundle markers (`Management Center Info`, `do_not_use_proxy`,
+  `oauth-result-modal`) are present.
+- Item 8 changed shape: upstream now funnels every OAuth handler through
+  `oauthSessionProxyURLFromContext(c)` in `auth_files_v8.go`, which calls the fork's
+  `oauthProxyOverride(c)` first. `docs/MERGE-PRESERVATION.md` §1, §3.8, §4 and §6 were updated to
+  document the funnel instead of per-handler overrides.
+
+## Validation
+
+- `go build -o /tmp/cpa-merge-check ./cmd/server`: pass.
+- `gofmt` on all conflicted Go files: clean.
+- `go vet ./...`: only two pre-existing upstream lock-copy warnings
+  (`internal/pluginhost/host_test.go:1684`, `internal/runtime/executor/antigravity_failover_e2e_test.go:156`).
+- Full `go test ./... -count=1 -p 4`: 111 packages pass, 29 have no test files. `sdk/cliproxy`
+  fails only `TestServiceHeartbeatFailoverDoesNotDrainBlockingScope` (1s deadline, timing
+  sensitive). Reproduced on pristine `upstream/main` `5a7bc0623` in a temporary worktree: 1 failure
+  in 5 runs there and 1 failure in 5 runs on the merged tree, so it is a pre-existing flake.
+- Targeted tests pass: `TestRedisProtocol_ManagementDisabled_RejectsConnection`, `TestFlowHub*`,
+  `TestOAuthProxyOverride`, `TestAPIKeyNamesPersistInLegacyAndV8Layouts`,
+  `TestValidateV8ConfigWithAPIKeyNames`, `TestConfigV8SaveAPIKeyNames`.
+- Frontend was not rebuilt: the submodule pointer and `static/management.html` are unchanged by
+  this merge.
+
+## Release
+
+- Previous latest tag: `v8.1.10` (upstream's lightweight tag, reachable from `dev` after the merge);
+  next version derived automatically: `8.1.11` (git-flow `versiontag` prefix `v` produces
+  `v8.1.11`).
+- `CHANGELOG.md` gained a `[v8.1.11]` section; `[Unreleased]` is empty.
+
+## Known issues / discrepancies
+
+- The `cpauk` submodule working tree advanced to `e3362fe5` (`fix: docker version`) with staged
+  changes during this session, from work unrelated to the merge. The superproject pointer was left
+  at `e3c0d89f` and the submodule was not modified, committed, or reset.
+- `TestServiceHeartbeatFailoverDoesNotDrainBlockingScope` is flaky on upstream code; it is not a
+  merge regression.
+
+---
+
 # Session: Upstream Sync and v8.1.3 Release
 
 **Date:** 2026-11-23
