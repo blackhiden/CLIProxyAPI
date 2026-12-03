@@ -46,7 +46,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   remaining code hunks kept both sides: `verificationMaxOutputTokens` alongside upstream's
   cross-account failover helpers in `conductor_execution.go`, and `SetQuotaBackoffConfig`
   alongside upstream's Antigravity TOS refresh reschedule in `conductor_cooldown.go`.
-- New upstream files that imported `github.com/router-for-me/CLIProxyAPI/v8` were rewritten to
+- New upstream files that imported `github.com/blackhiden/CLIProxyAPI/v8` were rewritten to
   the fork module path (110 files).
 
 ### Preserved (fork-specific)

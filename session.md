@@ -31,7 +31,7 @@ release into `main` per `docs/merge-upstream.md`.
     `isCrossAccountFailoverAttempt` / `setCrossAccountFailoverMetadata`.
   - `sdk/cliproxy/auth/conductor_cooldown.go`: kept both statements — the fork's
     `SetQuotaBackoffConfig(&cfg.QuotaBackoff)` and upstream's Antigravity TOS refresh reschedule.
-- 110 newly added upstream files imported `github.com/router-for-me/CLIProxyAPI/v8`; all were
+- 110 newly added upstream files imported `github.com/blackhiden/CLIProxyAPI/v8`; all were
   rewritten to the fork module path. The only remaining `router-for-me` references in Go sources are
   the upstream logo/registry URLs and the v7 import-boundary regex in
   `internal/translator/interactions/import_boundary_test.go`.
