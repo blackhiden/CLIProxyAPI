@@ -12,7 +12,6 @@ import (
 	"time"
 
 	"github.com/MoeForge/moego/json"
-	"github.com/gin-gonic/gin"
 	managementHandlers "github.com/blackhiden/CLIProxyAPI/v8/internal/api/handlers/management"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/api/middleware"
 	claudemodels "github.com/blackhiden/CLIProxyAPI/v8/internal/client/claude/models"
@@ -34,6 +33,7 @@ import (
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
 	coreexecutor "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executor"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/pluginapi"
+	"github.com/gin-gonic/gin"
 	log "github.com/sirupsen/logrus"
 )
 

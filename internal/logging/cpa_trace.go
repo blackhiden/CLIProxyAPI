@@ -6,8 +6,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/gin-gonic/gin"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/httpwire"
+	"github.com/gin-gonic/gin"
 )
 
 // CPATraceIDHeader is the downstream response header used to correlate requests with selected credentials.

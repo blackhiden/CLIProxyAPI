@@ -16,7 +16,6 @@ import (
 	"time"
 
 	"github.com/MoeForge/moego/ojson"
-	"github.com/gin-gonic/gin"
 	internalconfig "github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/interfaces"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/registry"
@@ -25,7 +24,7 @@ import (
 	coreauth "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
 	coreexecutor "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executor"
 	sdkconfig "github.com/blackhiden/CLIProxyAPI/v8/sdk/config"
-
+	"github.com/gin-gonic/gin"
 )
 
 func performImagesEndpointRequest(t *testing.T, endpointPath string, contentType string, body io.Reader, handler gin.HandlerFunc) *httptest.ResponseRecorder {

@@ -9,12 +9,11 @@ import (
 	"time"
 
 	"github.com/MoeForge/moego/ojson"
-	"github.com/gorilla/websocket"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	auth "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
 	core "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executor"
 	translator "github.com/blackhiden/CLIProxyAPI/v8/sdk/translator"
-
+	"github.com/gorilla/websocket"
 )
 
 // Explicit creates can arrive before pending notifications. They must not

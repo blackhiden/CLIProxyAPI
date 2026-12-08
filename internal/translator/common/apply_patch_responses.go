@@ -8,7 +8,6 @@ import (
 	"github.com/MoeForge/moego/ojson"
 	applypatch "github.com/blackhiden/CLIProxyAPI/v8/internal/client/codex/apply-patch"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/util"
-
 )
 
 // NormalizeApplyPatchResponsesRequest adapts declarations and explicit custom patch history.

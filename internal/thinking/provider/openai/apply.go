@@ -5,7 +5,6 @@ import (
 	"github.com/MoeForge/moego/ojson"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/registry"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/thinking"
-
 )
 
 // Applier implements thinking.ProviderApplier for OpenAI models.

@@ -15,7 +15,6 @@ import (
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/thinking"
 	translatorcommon "github.com/blackhiden/CLIProxyAPI/v8/internal/translator/common"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/util"
-
 )
 
 // ConvertGeminiRequestToCodex parses and transforms a Gemini API request into Codex API format.

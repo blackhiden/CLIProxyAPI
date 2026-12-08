@@ -15,15 +15,14 @@ import (
 	"time"
 
 	"github.com/MoeForge/moego/ojson"
-	"github.com/gin-gonic/gin"
-	"github.com/gorilla/websocket"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/logging"
 	_ "github.com/blackhiden/CLIProxyAPI/v8/internal/translator"
 	cliproxyauth "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
 	cliproxyexecutor "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executor"
 	sdktranslator "github.com/blackhiden/CLIProxyAPI/v8/sdk/translator"
-
+	"github.com/gin-gonic/gin"
+	"github.com/gorilla/websocket"
 )
 
 func TestXAIWebsocketsEnabledForConfigAPIKey(t *testing.T) {

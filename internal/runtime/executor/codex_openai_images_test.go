@@ -18,7 +18,6 @@ import (
 	cliproxyexecutor "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executor"
 	coreusage "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/usage"
 	sdktranslator "github.com/blackhiden/CLIProxyAPI/v8/sdk/translator"
-
 )
 
 func newCodexOpenAIImageTestAuth(serverURL string) *cliproxyauth.Auth {

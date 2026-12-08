@@ -6,7 +6,6 @@ import (
 	"github.com/MoeForge/moego/ojson"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/registry"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/util"
-
 )
 
 // SummaryMode represents whether the client explicitly requested reasoning summaries.

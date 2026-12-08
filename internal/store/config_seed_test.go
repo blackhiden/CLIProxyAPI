@@ -17,9 +17,9 @@ import (
 	"sync/atomic"
 	"testing"
 
+	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	"github.com/minio/minio-go/v7"
 	"github.com/minio/minio-go/v7/pkg/credentials"
-	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	"golang.org/x/crypto/bcrypt"
 	"gopkg.in/yaml.v3"
 )

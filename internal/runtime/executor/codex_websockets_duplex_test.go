@@ -11,13 +11,12 @@ import (
 	"time"
 
 	"github.com/MoeForge/moego/ojson"
-	"github.com/gorilla/websocket"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	cliproxyauth "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
 	core "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executor"
 	coreusage "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/usage"
 	sdktranslator "github.com/blackhiden/CLIProxyAPI/v8/sdk/translator"
-
+	"github.com/gorilla/websocket"
 )
 
 // The upstream deliberately cannot finish the initial response until it reads

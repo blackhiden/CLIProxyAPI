@@ -10,7 +10,6 @@ import (
 	"github.com/MoeForge/moego/json"
 	"github.com/MoeForge/moego/ojson"
 	applypatch "github.com/blackhiden/CLIProxyAPI/v8/internal/client/codex/apply-patch"
-
 )
 
 // ResponsesToolIdentity represents the resolved identity of a tool in OpenAI Responses format.

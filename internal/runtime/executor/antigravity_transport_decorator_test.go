@@ -16,7 +16,6 @@ import (
 	cliproxyexecutor "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executor"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/httptransport"
 	sdktranslator "github.com/blackhiden/CLIProxyAPI/v8/sdk/translator"
-
 )
 
 type auditTestTransport struct {

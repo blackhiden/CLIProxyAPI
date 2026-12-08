@@ -10,12 +10,12 @@ import (
 	"time"
 
 	"github.com/MoeForge/moego/ojson"
-	"github.com/google/uuid"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/logging"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/registry"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/thinking"
 	cliproxyexecutor "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executor"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/pluginapi"
+	"github.com/google/uuid"
 )
 
 const (

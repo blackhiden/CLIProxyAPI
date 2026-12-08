@@ -11,12 +11,12 @@ import (
 	"time"
 
 	"github.com/MoeForge/moego/ojson"
-	"github.com/gin-gonic/gin"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/auth/copilot"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/api/handlers"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/api/handlers/openai"
 	coreauth "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/config"
+	"github.com/gin-gonic/gin"
 )
 
 func TestCopilotCanonicalSourceSettings(t *testing.T) {

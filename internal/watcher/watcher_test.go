@@ -13,7 +13,6 @@ import (
 	"time"
 
 	"github.com/MoeForge/moego/json"
-	"github.com/fsnotify/fsnotify"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/redisqueue"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/watcher/diff"
@@ -21,6 +20,7 @@ import (
 	sdkAuth "github.com/blackhiden/CLIProxyAPI/v8/sdk/auth"
 	coreauth "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/pluginapi"
+	"github.com/fsnotify/fsnotify"
 	"gopkg.in/yaml.v3"
 )
 

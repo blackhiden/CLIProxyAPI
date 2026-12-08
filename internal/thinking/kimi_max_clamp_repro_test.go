@@ -8,7 +8,6 @@ import (
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/thinking"
 	_ "github.com/blackhiden/CLIProxyAPI/v8/internal/thinking/provider/claude"
 	_ "github.com/blackhiden/CLIProxyAPI/v8/internal/thinking/provider/kimi"
-
 )
 
 // TestKimiK28ClaudeMessagesMaxPreservesMax verifies that K2.8 models preserve effort=max

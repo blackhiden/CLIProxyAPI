@@ -8,7 +8,6 @@ import (
 	kimiauth "github.com/blackhiden/CLIProxyAPI/v8/internal/auth/kimi"
 	translatorcommon "github.com/blackhiden/CLIProxyAPI/v8/internal/translator/common"
 	cliproxyauth "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
-
 )
 
 // ResolveKimiBaseURL resolves the upstream API base URL for Kimi API requests based on auth.

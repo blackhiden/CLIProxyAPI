@@ -10,11 +10,11 @@ import (
 	"strings"
 
 	"github.com/MoeForge/moego/json"
-	"github.com/gin-gonic/gin"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/htmlsanitize"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/pluginhost"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/pluginapi"
+	"github.com/gin-gonic/gin"
 	"gopkg.in/yaml.v3"
 )
 

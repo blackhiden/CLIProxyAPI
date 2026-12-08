@@ -18,7 +18,6 @@ import (
 
 	"github.com/MoeForge/moego/json"
 	"github.com/MoeForge/moego/ojson"
-	"github.com/google/uuid"
 	metaauth "github.com/blackhiden/CLIProxyAPI/v8/internal/auth/meta"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/registry"
@@ -28,6 +27,7 @@ import (
 	cliproxyexecutor "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executor"
 	coreusage "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/usage"
 	sdktranslator "github.com/blackhiden/CLIProxyAPI/v8/sdk/translator"
+	"github.com/google/uuid"
 
 	log "github.com/sirupsen/logrus"
 	logtest "github.com/sirupsen/logrus/hooks/test"

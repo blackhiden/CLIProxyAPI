@@ -12,13 +12,12 @@ import (
 
 	"github.com/MoeForge/moego/json"
 	"github.com/MoeForge/moego/ojson"
-	"github.com/gorilla/websocket"
 	internalcache "github.com/blackhiden/CLIProxyAPI/v8/internal/cache"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	auth "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
 	core "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executor"
 	translator "github.com/blackhiden/CLIProxyAPI/v8/sdk/translator"
-
+	"github.com/gorilla/websocket"
 )
 
 // The server waits for all explicit creates before rejecting one. This makes

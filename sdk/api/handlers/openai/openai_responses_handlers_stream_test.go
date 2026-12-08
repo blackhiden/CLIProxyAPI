@@ -10,11 +10,10 @@ import (
 
 	"github.com/MoeForge/moego/json"
 	"github.com/MoeForge/moego/ojson"
-	"github.com/gin-gonic/gin"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/interfaces"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/api/handlers"
 	sdkconfig "github.com/blackhiden/CLIProxyAPI/v8/sdk/config"
-
+	"github.com/gin-gonic/gin"
 )
 
 func newResponsesStreamTestHandler(t *testing.T) (*OpenAIResponsesAPIHandler, *httptest.ResponseRecorder, *gin.Context, http.Flusher) {

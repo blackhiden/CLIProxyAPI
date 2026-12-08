@@ -5,8 +5,8 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/gin-gonic/gin"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/clienterror"
+	"github.com/gin-gonic/gin"
 )
 
 // Quota exceeded toggles

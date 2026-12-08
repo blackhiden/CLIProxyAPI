@@ -7,10 +7,10 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/gin-gonic/gin"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/clienterror"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/interfaces"
 	coreauth "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
+	"github.com/gin-gonic/gin"
 	"golang.org/x/net/context"
 )
 
@@ -137,8 +137,9 @@ func (h *BaseAPIHandler) WriteErrorResponse(c *gin.Context, msg *interfaces.Erro
 				continue
 			}
 			// A locally trusted cooldown deadline outranks the raw upstream
-			// Retry-After; keep the value written above.
-			if coreauth.HasTrustedRetryDeadline(msg.Error) && http.CanonicalHeaderKey(key) == "Retry-After" {
+			// Retry-After / Retry-After-Ms; keep the value written above.
+			canonicalKey := http.CanonicalHeaderKey(key)
+			if coreauth.HasTrustedRetryDeadline(msg.Error) && (canonicalKey == "Retry-After" || canonicalKey == "Retry-After-Ms") {
 				continue
 			}
 			c.Writer.Header().Del(key)
@@ -204,7 +205,8 @@ func (h *BaseAPIHandler) writeDirectErrorResponse(c *gin.Context, status int, ms
 			if len(values) == 0 || IsCPAReservedResponseHeader(key) || hasHeaderIgnoreCase(msg.Headers, key) {
 				continue
 			}
-			if coreauth.HasTrustedRetryDeadline(msg.Error) && http.CanonicalHeaderKey(key) == "Retry-After" {
+			canonicalKey := http.CanonicalHeaderKey(key)
+			if coreauth.HasTrustedRetryDeadline(msg.Error) && (canonicalKey == "Retry-After" || canonicalKey == "Retry-After-Ms") {
 				continue
 			}
 			c.Writer.Header().Del(key)

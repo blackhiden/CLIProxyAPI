@@ -6,7 +6,6 @@ import (
 	"github.com/MoeForge/moego/ojson"
 	sigcompat "github.com/blackhiden/CLIProxyAPI/v8/internal/signature"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/thinking"
-
 )
 
 // ResolveCodexReplayTargetModel returns the model name to use for reasoning

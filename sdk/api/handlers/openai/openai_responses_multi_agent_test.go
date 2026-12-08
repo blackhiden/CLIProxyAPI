@@ -10,15 +10,14 @@ import (
 	"testing"
 
 	"github.com/MoeForge/moego/ojson"
-	"github.com/gin-gonic/gin"
-	"github.com/gorilla/websocket"
 	multiagentv2 "github.com/blackhiden/CLIProxyAPI/v8/internal/client/codex/optimize-multi-agent-v2"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/registry"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/api/handlers"
 	coreauth "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
 	coreexecutor "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executor"
 	sdkconfig "github.com/blackhiden/CLIProxyAPI/v8/sdk/config"
-
+	"github.com/gin-gonic/gin"
+	"github.com/gorilla/websocket"
 )
 
 func TestPrepareCodexMultiAgentV2ToolsAtResponsesBoundary(t *testing.T) {

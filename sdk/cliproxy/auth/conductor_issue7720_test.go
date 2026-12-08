@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/google/uuid"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/registry"
 	cliproxyexecutor "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executor"
+	"github.com/google/uuid"
 )
 
 // issue7720RetryAfterError carries a RetryAfter hint for cooldown verification.

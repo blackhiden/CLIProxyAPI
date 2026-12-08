@@ -9,7 +9,6 @@ import (
 	"github.com/MoeForge/moego/json"
 	"github.com/MoeForge/moego/ojson"
 	translatorapi "github.com/blackhiden/CLIProxyAPI/v8/internal/translator/translator"
-
 )
 
 const benchmarkHistorySentinel = "benchmark-final-history-turn"

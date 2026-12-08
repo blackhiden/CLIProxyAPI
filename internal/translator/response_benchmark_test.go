@@ -8,7 +8,6 @@ import (
 
 	"github.com/MoeForge/moego/ojson"
 	translatorapi "github.com/blackhiden/CLIProxyAPI/v8/internal/translator/translator"
-
 )
 
 var benchmarkResponseTranslationOutput []byte

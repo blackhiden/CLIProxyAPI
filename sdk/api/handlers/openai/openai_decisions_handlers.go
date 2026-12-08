@@ -5,10 +5,10 @@ import (
 	"strings"
 
 	"github.com/MoeForge/moego/ojson"
-	"github.com/gin-gonic/gin"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/clienterror"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/api/handlers"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/translator"
+	"github.com/gin-gonic/gin"
 )
 
 // Decisions forwards a non-streaming structured decision request.

@@ -9,11 +9,11 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/go-git/go-git/v6"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/auth/codex"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/runtime/executor"
 	coreauth "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
+	"github.com/go-git/go-git/v6"
 )
 
 type journalRoundTripper func(*http.Request) (*http.Response, error)

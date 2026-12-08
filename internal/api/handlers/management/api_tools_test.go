@@ -17,13 +17,13 @@ import (
 	"time"
 
 	"github.com/MoeForge/moego/json"
-	"github.com/gin-gonic/gin"
 	xaiauth "github.com/blackhiden/CLIProxyAPI/v8/internal/auth/xai"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/runtime/executor"
 	sdkAuth "github.com/blackhiden/CLIProxyAPI/v8/sdk/auth"
 	coreauth "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
 	sdkconfig "github.com/blackhiden/CLIProxyAPI/v8/sdk/config"
+	"github.com/gin-gonic/gin"
 )
 
 func TestAPICallUsesRequestProxyURL(t *testing.T) {

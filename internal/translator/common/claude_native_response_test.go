@@ -9,7 +9,6 @@ import (
 	chat "github.com/blackhiden/CLIProxyAPI/v8/internal/translator/claude/openai/chat-completions"
 	responses "github.com/blackhiden/CLIProxyAPI/v8/internal/translator/claude/openai/responses"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/util"
-
 )
 
 func TestClaudeNativeResponseNonStreamModelAndContent(t *testing.T) {

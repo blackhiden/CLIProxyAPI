@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/pion/webrtc/v4"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
+	"github.com/pion/webrtc/v4"
 )
 
 // validAdversarialOffer builds a syntactically complete SDP offer that the

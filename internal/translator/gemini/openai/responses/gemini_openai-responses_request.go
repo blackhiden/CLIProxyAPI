@@ -14,7 +14,6 @@ import (
 	translatorcommon "github.com/blackhiden/CLIProxyAPI/v8/internal/translator/common"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/translator/gemini/common"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/util"
-
 )
 
 const geminiResponsesThoughtSignature = "skip_thought_signature_validator"

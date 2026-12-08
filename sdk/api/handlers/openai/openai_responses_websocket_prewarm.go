@@ -7,9 +7,9 @@ import (
 	"time"
 
 	"github.com/MoeForge/moego/ojson"
+	"github.com/blackhiden/CLIProxyAPI/v8/internal/interfaces"
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
-	"github.com/blackhiden/CLIProxyAPI/v8/internal/interfaces"
 	log "github.com/sirupsen/logrus"
 )
 

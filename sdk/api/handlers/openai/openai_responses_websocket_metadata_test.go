@@ -9,14 +9,13 @@ import (
 	"testing"
 
 	"github.com/MoeForge/moego/ojson"
-	"github.com/gin-gonic/gin"
-	"github.com/gorilla/websocket"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/registry"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/api/handlers"
 	coreauth "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
 	coreexecutor "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executor"
 	sdkconfig "github.com/blackhiden/CLIProxyAPI/v8/sdk/config"
-
+	"github.com/gin-gonic/gin"
+	"github.com/gorilla/websocket"
 )
 
 type websocketMetadataExecutor struct {

@@ -8,7 +8,6 @@ import (
 	"strings"
 
 	"github.com/MoeForge/moego/ojson"
-
 )
 
 const (

@@ -8,11 +8,11 @@ import (
 	"testing"
 
 	"github.com/MoeForge/moego/ojson"
-	"github.com/gin-gonic/gin"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/registry"
 	_ "github.com/blackhiden/CLIProxyAPI/v8/internal/translator"
 	sdktranslator "github.com/blackhiden/CLIProxyAPI/v8/sdk/translator"
+	"github.com/gin-gonic/gin"
 )
 
 func TestIsCodexMultiAgentClient(t *testing.T) {

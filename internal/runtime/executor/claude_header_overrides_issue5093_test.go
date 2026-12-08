@@ -9,13 +9,12 @@ import (
 
 	"github.com/MoeForge/moego/json"
 	"github.com/MoeForge/moego/ojson"
-	"github.com/google/uuid"
 	claudeauth "github.com/blackhiden/CLIProxyAPI/v8/internal/auth/claude"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	cliproxyauth "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
 	cliproxyexecutor "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executor"
 	sdktranslator "github.com/blackhiden/CLIProxyAPI/v8/sdk/translator"
-
+	"github.com/google/uuid"
 )
 
 func parseIssue5093Config(t *testing.T, raw string) *config.Config {

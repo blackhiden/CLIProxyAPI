@@ -16,7 +16,6 @@ import (
 	coreexecutor "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executor"
 	sdkconfig "github.com/blackhiden/CLIProxyAPI/v8/sdk/config"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/proxyutil"
-
 )
 
 func TestNewProxyAwareHTTPClientRequestProxyOverridesAuthAndGlobal(t *testing.T) {

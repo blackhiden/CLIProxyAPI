@@ -7,10 +7,10 @@ import (
 	"testing"
 
 	"github.com/MoeForge/moego/json"
-	"github.com/gin-gonic/gin"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/client/grokbuild"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/home"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/registry"
+	"github.com/gin-gonic/gin"
 )
 
 func TestModelsDispatchByGrokShellUserAgent(t *testing.T) {

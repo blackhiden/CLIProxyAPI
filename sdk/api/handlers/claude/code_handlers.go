@@ -20,7 +20,6 @@ import (
 
 	"github.com/MoeForge/moego/json"
 	"github.com/MoeForge/moego/ojson"
-	"github.com/gin-gonic/gin"
 	claudemodels "github.com/blackhiden/CLIProxyAPI/v8/internal/client/claude/models"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/clienterror"
 	. "github.com/blackhiden/CLIProxyAPI/v8/internal/constant"
@@ -30,6 +29,7 @@ import (
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/util"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/api/handlers"
 	coreauth "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
+	"github.com/gin-gonic/gin"
 
 	log "github.com/sirupsen/logrus"
 )
@@ -599,7 +599,7 @@ func (h *ClaudeCodeAPIHandler) toClaudeErrorWithRetryAfter(msg *interfaces.Error
 				if seconds <= (1<<63-1)/int64(time.Second) {
 					delay = (time.Duration(seconds) * time.Second).String()
 				}
-				message += " (reset after " + delay + ")"
+				message += " (retry after " + delay + ")"
 			}
 		}
 	}

@@ -8,7 +8,6 @@ import (
 	applypatch "github.com/blackhiden/CLIProxyAPI/v8/internal/client/codex/apply-patch"
 	translatorcommon "github.com/blackhiden/CLIProxyAPI/v8/internal/translator/common"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/util"
-
 )
 
 // responsesToolDeclaration is one Responses tool declaration paired with the

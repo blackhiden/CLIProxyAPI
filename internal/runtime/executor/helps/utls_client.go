@@ -12,13 +12,13 @@ import (
 	"sync"
 	"time"
 
-	tls "github.com/refraction-networking/utls"
 	internalcache "github.com/blackhiden/CLIProxyAPI/v8/internal/cache"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/httpwire"
 	cliproxyauth "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/httptransport"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/proxyutil"
+	tls "github.com/refraction-networking/utls"
 	log "github.com/sirupsen/logrus"
 	"golang.org/x/net/http2"
 	"golang.org/x/net/proxy"
@@ -275,9 +275,6 @@ var claudeCodeMessagesHeaderOrder = []string{
 	"Authorization",
 	"Content-Type",
 	"User-Agent",
-	"X-Claude-Code-Prompt-Id",
-	"X-Claude-Code-Request-Class",
-	"X-Claude-Code-Sandy-Plover",
 	"X-Claude-Code-Session-Id",
 	"X-Stainless-Arch",
 	"X-Stainless-Lang",
@@ -291,6 +288,9 @@ var claudeCodeMessagesHeaderOrder = []string{
 	"anthropic-dangerous-direct-browser-access",
 	"anthropic-version",
 	"x-app",
+	"x-claude-code-prompt-id",
+	"x-claude-code-request-class",
+	"x-claude-code-sandy-plover",
 	"x-client-request-id",
 	"Connection",
 	"Host",

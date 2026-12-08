@@ -10,7 +10,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/gin-gonic/gin"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/registry"
 	runtimeexecutor "github.com/blackhiden/CLIProxyAPI/v8/internal/runtime/executor"
@@ -19,6 +18,7 @@ import (
 	openaihandlers "github.com/blackhiden/CLIProxyAPI/v8/sdk/api/handlers/openai"
 	coreauth "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
 	sdkconfig "github.com/blackhiden/CLIProxyAPI/v8/sdk/config"
+	"github.com/gin-gonic/gin"
 )
 
 func TestIssue7536_SignatureOnlyZeroOutputNoFinishReasonRotatesAndExhaustsTo502(t *testing.T) {

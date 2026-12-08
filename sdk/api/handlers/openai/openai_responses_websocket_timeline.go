@@ -10,10 +10,10 @@ import (
 	"time"
 
 	"github.com/MoeForge/moego/ojson"
-	"github.com/gin-gonic/gin"
-	"github.com/gorilla/websocket"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/interfaces"
 	requestlogging "github.com/blackhiden/CLIProxyAPI/v8/internal/logging"
+	"github.com/gin-gonic/gin"
+	"github.com/gorilla/websocket"
 	log "github.com/sirupsen/logrus"
 )
 
@@ -258,6 +258,15 @@ func responsesWebsocketErrorMessageFromPayload(payload []byte) *interfaces.Error
 	status := int(ojson.GetBytesNoCopy(payload, "status").Int())
 	if status <= 0 {
 		status = int(ojson.GetBytesNoCopy(payload, "status_code").Int())
+	}
+	if status <= 0 {
+		status = int(ojson.GetBytesNoCopy(payload, "response.error.status").Int())
+	}
+	if status <= 0 {
+		status = int(ojson.GetBytesNoCopy(payload, "response.error.status_code").Int())
+	}
+	if isResponsesWebsocketSubscriptionSharingUsageLimitPayload(payload) {
+		status = http.StatusTooManyRequests
 	}
 	if status <= 0 {
 		status = http.StatusInternalServerError

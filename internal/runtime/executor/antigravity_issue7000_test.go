@@ -10,7 +10,6 @@ import (
 	"github.com/MoeForge/moego/ojson"
 	sdktranslator "github.com/blackhiden/CLIProxyAPI/v8/sdk/translator"
 	_ "github.com/blackhiden/CLIProxyAPI/v8/sdk/translator/builtin"
-
 )
 
 func TestIssue7000AntigravityClaudeStructuredOutputUsesPromptAndAutoTools(t *testing.T) {

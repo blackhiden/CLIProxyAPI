@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/google/uuid"
 	homekv "github.com/blackhiden/CLIProxyAPI/v8/internal/home"
+	"github.com/google/uuid"
 )
 
 func TestClaudeDiagnosticsTracksCompletedMessagePerCredentialSession(t *testing.T) {

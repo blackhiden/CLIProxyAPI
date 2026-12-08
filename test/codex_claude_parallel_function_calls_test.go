@@ -8,7 +8,6 @@ import (
 	"github.com/MoeForge/moego/ojson"
 	_ "github.com/blackhiden/CLIProxyAPI/v8/internal/translator"
 	sdktranslator "github.com/blackhiden/CLIProxyAPI/v8/sdk/translator"
-
 )
 
 func TestCodexToClaudeParallelFunctionCallsHaveValidLifecycle(t *testing.T) {

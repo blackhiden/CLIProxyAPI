@@ -9,12 +9,12 @@ import (
 	"testing"
 
 	"github.com/MoeForge/moego/json"
-	"github.com/fsnotify/fsnotify"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/watcher/synthesizer"
 	sdkAuth "github.com/blackhiden/CLIProxyAPI/v8/sdk/auth"
 	coreauth "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/pluginapi"
+	"github.com/fsnotify/fsnotify"
 )
 
 // pauseAuthSnapshot suspends a real scan after reading files, before publishing them.

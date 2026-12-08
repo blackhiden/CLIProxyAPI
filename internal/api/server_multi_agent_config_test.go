@@ -6,10 +6,10 @@ import (
 	"testing"
 
 	"github.com/MoeForge/moego/json"
-	"github.com/gin-gonic/gin"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/home"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/registry"
+	"github.com/gin-gonic/gin"
 )
 
 func TestModelsMultiAgentClientConfigAndReload(t *testing.T) {

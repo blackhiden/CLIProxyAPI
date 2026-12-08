@@ -5,11 +5,11 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/gin-gonic/gin"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/auth/copilot"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/misc"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/util"
 	sdkAuth "github.com/blackhiden/CLIProxyAPI/v8/sdk/auth"
+	"github.com/gin-gonic/gin"
 	log "github.com/sirupsen/logrus"
 )
 

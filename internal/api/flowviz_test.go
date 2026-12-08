@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/gin-gonic/gin"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/logging"
+	"github.com/gin-gonic/gin"
 )
 
 // subscribedHub returns a hub with an attached subscriber so sniffFlowModel's

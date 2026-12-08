@@ -13,10 +13,10 @@ import (
 	"sync"
 	"syscall"
 
-	"github.com/gin-gonic/gin"
-	"github.com/klauspost/compress/zstd"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/httpwire"
+	"github.com/gin-gonic/gin"
+	"github.com/klauspost/compress/zstd"
 	log "github.com/sirupsen/logrus"
 )
 

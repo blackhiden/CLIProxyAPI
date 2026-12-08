@@ -15,9 +15,9 @@ import (
 	"unicode/utf8"
 
 	"github.com/MoeForge/moego/json"
-	_ "github.com/jackc/pgx/v5/stdlib"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	cliproxyauth "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
+	_ "github.com/jackc/pgx/v5/stdlib"
 	log "github.com/sirupsen/logrus"
 )
 

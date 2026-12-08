@@ -8,7 +8,6 @@ import (
 
 	"github.com/MoeForge/moego/ojson"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
-
 )
 
 func TestEnsureCacheControl(t *testing.T) {

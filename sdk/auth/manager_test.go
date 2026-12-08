@@ -12,7 +12,6 @@ import (
 	xaiauth "github.com/blackhiden/CLIProxyAPI/v8/internal/auth/xai"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	coreauth "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
-
 )
 
 type dummyAuthenticator struct {

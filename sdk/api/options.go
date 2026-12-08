@@ -7,11 +7,11 @@ package api
 import (
 	"time"
 
-	"github.com/gin-gonic/gin"
 	internalapi "github.com/blackhiden/CLIProxyAPI/v8/internal/api"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/api/handlers"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/config"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/logging"
+	"github.com/gin-gonic/gin"
 )
 
 // ServerOption customises HTTP server construction.

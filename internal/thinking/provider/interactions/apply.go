@@ -8,7 +8,6 @@ import (
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/registry"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/thinking"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/util"
-
 )
 
 // Applier implements thinking.ProviderApplier for the native Interactions API.

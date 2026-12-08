@@ -10,10 +10,9 @@ import (
 	"testing"
 
 	"github.com/MoeForge/moego/ojson"
-	"github.com/klauspost/compress/zstd"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	cliproxyexecutor "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executor"
-
+	"github.com/klauspost/compress/zstd"
 )
 
 func TestCodexImageCompressionRejectedFallback(t *testing.T) {

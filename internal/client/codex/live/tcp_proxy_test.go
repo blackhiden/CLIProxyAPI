@@ -17,10 +17,10 @@ import (
 	"testing"
 	"time"
 
+	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	"github.com/pion/sdp/v3"
 	"github.com/pion/stun/v3"
 	"github.com/pion/webrtc/v4"
-	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 )
 
 type recordedProxyDial struct {

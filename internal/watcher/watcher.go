@@ -11,10 +11,10 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/fsnotify/fsnotify"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/util"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/watcher/synthesizer"
+	"github.com/fsnotify/fsnotify"
 	"gopkg.in/yaml.v3"
 
 	sdkAuth "github.com/blackhiden/CLIProxyAPI/v8/sdk/auth"

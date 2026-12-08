@@ -13,9 +13,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/gorilla/websocket"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/wstunnel"
+	"github.com/gorilla/websocket"
 )
 
 // tunnelTLSIngressConn tracks deadlines beneath TLS and deterministically stalls writes.

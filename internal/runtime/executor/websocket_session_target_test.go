@@ -16,13 +16,13 @@ import (
 	"time"
 
 	"github.com/MoeForge/moego/json"
-	"github.com/gorilla/websocket"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	internalhome "github.com/blackhiden/CLIProxyAPI/v8/internal/home"
 	cliproxyauth "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executionregistry"
 	cliproxyexecutor "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executor"
 	sdktranslator "github.com/blackhiden/CLIProxyAPI/v8/sdk/translator"
+	"github.com/gorilla/websocket"
 )
 
 type rejectSecondBindLifecycle struct {

@@ -9,7 +9,6 @@ import (
 	"github.com/MoeForge/moego/ojson"
 	internalcache "github.com/blackhiden/CLIProxyAPI/v8/internal/cache"
 	cliproxyexecutor "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executor"
-
 )
 
 var benchmarkSanitizeOpenAIResponsesReasoningOutput []byte

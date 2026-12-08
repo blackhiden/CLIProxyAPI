@@ -5,9 +5,9 @@ import (
 	"testing"
 
 	"github.com/MoeForge/moego/json"
-	"github.com/gin-gonic/gin"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/registry"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/api/handlers"
+	"github.com/gin-gonic/gin"
 )
 
 func TestGeminiModelsResponseUsesConfiguredDisplayName(t *testing.T) {
