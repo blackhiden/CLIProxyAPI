@@ -6,8 +6,8 @@ import (
 	"testing"
 
 	"github.com/MoeForge/moego/json"
-	"github.com/gin-gonic/gin"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/redisqueue"
+	"github.com/gin-gonic/gin"
 )
 
 func TestGetUsageQueuePopsRequestedRecords(t *testing.T) {

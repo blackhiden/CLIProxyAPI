@@ -8,7 +8,6 @@ import (
 	"github.com/MoeForge/moego/ojson"
 	translatorcommon "github.com/blackhiden/CLIProxyAPI/v8/internal/translator/common"
 	sdktranslator "github.com/blackhiden/CLIProxyAPI/v8/sdk/translator"
-
 )
 
 const interactionsAntigravityHistory = `{"type":"user_input","content":[{"type":"text","text":"a"}]},{"type":"model_output","content":[{"type":"text","text":"b"}]}`

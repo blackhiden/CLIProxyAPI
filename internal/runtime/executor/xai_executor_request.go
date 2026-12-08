@@ -11,7 +11,6 @@ import (
 
 	"github.com/MoeForge/moego/json"
 	"github.com/MoeForge/moego/ojson"
-	"github.com/google/uuid"
 	xaiauth "github.com/blackhiden/CLIProxyAPI/v8/internal/auth/xai"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/misc"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/runtime/executor/helps"
@@ -21,6 +20,7 @@ import (
 	cliproxyauth "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
 	cliproxyexecutor "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executor"
 	sdktranslator "github.com/blackhiden/CLIProxyAPI/v8/sdk/translator"
+	"github.com/google/uuid"
 	log "github.com/sirupsen/logrus"
 )
 
@@ -110,6 +110,11 @@ func (e *XAIExecutor) prepareResponsesRequestTo(ctx context.Context, req cliprox
 }
 
 func (e *XAIExecutor) prepareResponsesRequestToDoc(ctx context.Context, req cliproxyexecutor.Request, opts cliproxyexecutor.Options, stream bool, to sdktranslator.Format) (*xaiPreparedRequest, error) {
+	if opts.CompactionHooks != nil && opts.CompactionHooks.Expand != nil {
+		if errExpand := helps.ExpandRecognizedResponsesCompactionCapsulesWithContext(ctx, &req, &opts, e.Identifier()); errExpand != nil {
+			return nil, compactionExpandError(errExpand)
+		}
+	}
 	baseModel := thinking.ParseSuffix(req.Model).ModelName
 	from := opts.SourceFormat
 	responseFormat := cliproxyexecutor.ResponseFormatOrSource(opts)

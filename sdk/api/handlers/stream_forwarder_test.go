@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/gin-gonic/gin"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/interfaces"
+	"github.com/gin-gonic/gin"
 )
 
 func TestPendingStreamErrorReturnsBufferedError(t *testing.T) {

@@ -18,9 +18,9 @@ import (
 	"time"
 
 	"github.com/MoeForge/moego/json"
-	"github.com/gin-gonic/gin"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/pluginstore"
+	"github.com/gin-gonic/gin"
 )
 
 func TestListPluginStoreMergesInstalledStatus(t *testing.T) {

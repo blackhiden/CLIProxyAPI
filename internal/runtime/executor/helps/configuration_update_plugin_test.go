@@ -14,7 +14,6 @@ import (
 	_ "github.com/blackhiden/CLIProxyAPI/v8/internal/translator"
 	cliproxyexecutor "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executor"
 	sdktranslator "github.com/blackhiden/CLIProxyAPI/v8/sdk/translator"
-
 )
 
 type editUpdatePluginHooks struct {

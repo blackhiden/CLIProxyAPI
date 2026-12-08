@@ -10,8 +10,6 @@ import (
 	"strings"
 
 	"github.com/MoeForge/moego/ojson"
-	"github.com/gin-gonic/gin"
-	"github.com/google/uuid"
 	internalcache "github.com/blackhiden/CLIProxyAPI/v8/internal/cache"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/runtime/executor/helps"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/signature"
@@ -19,7 +17,8 @@ import (
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/util"
 	cliproxyexecutor "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executor"
 	sdktranslator "github.com/blackhiden/CLIProxyAPI/v8/sdk/translator"
-
+	"github.com/gin-gonic/gin"
+	"github.com/google/uuid"
 )
 
 type codexReasoningReplayScope struct {

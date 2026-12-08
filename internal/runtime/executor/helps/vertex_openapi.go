@@ -13,7 +13,6 @@ import (
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/util"
 	cliproxyauth "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
 	cliproxyexecutor "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executor"
-
 )
 
 // IsVertexOpenAPIModel reports whether the given model identifier targets a

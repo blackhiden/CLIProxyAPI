@@ -9,11 +9,11 @@ import (
 	"time"
 
 	"github.com/MoeForge/moego/ojson"
-	"github.com/gin-gonic/gin"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/registry"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/runtime/executor"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
+	"github.com/gin-gonic/gin"
 )
 
 func parseModelsByID(t *testing.T, raw []byte) (string, map[string]ojson.Result) {

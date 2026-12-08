@@ -9,13 +9,12 @@ import (
 	"time"
 
 	"github.com/MoeForge/moego/ojson"
-	"github.com/gorilla/websocket"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/wsrelay"
 	cliproxyauth "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
 	core "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executor"
 	sdktranslator "github.com/blackhiden/CLIProxyAPI/v8/sdk/translator"
-
+	"github.com/gorilla/websocket"
 )
 
 func TestClaudePayloadConditionsEvaluateOnceAtFinalBarrier(t *testing.T) {

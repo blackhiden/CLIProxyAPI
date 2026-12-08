@@ -8,7 +8,6 @@ import (
 	"github.com/MoeForge/moego/regexp"
 	translatorcommon "github.com/blackhiden/CLIProxyAPI/v8/internal/translator/common"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/util"
-
 )
 
 // Claude reports server-side web search as a pair of assistant content blocks: a

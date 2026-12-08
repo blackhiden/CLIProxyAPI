@@ -10,9 +10,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/go-git/go-git/v6"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	cliproxyauth "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
+	"github.com/go-git/go-git/v6"
 )
 
 func nativeStoreGit(t *testing.T, dir string, args ...string) string {

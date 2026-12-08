@@ -8,7 +8,6 @@ import (
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/thinking"
 	translatorcommon "github.com/blackhiden/CLIProxyAPI/v8/internal/translator/common"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/util"
-
 )
 
 func ConvertInteractionsRequestToClaude(modelName string, inputRawJSON []byte, stream bool) ([]byte, error) {

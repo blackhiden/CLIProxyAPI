@@ -15,8 +15,8 @@ import (
 	"github.com/MoeForge/moego/base64"
 	"github.com/MoeForge/moego/json"
 
-	"github.com/gin-gonic/gin"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
+	"github.com/gin-gonic/gin"
 )
 
 func TestDecodeLogCursorRejectsUnsafeFiles(t *testing.T) {

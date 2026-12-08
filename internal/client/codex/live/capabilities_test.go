@@ -7,10 +7,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/gin-gonic/gin"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executionregistry"
+	"github.com/gin-gonic/gin"
 )
 
 func TestHandleHangupForwardsPinnedOAuthCall(t *testing.T) {

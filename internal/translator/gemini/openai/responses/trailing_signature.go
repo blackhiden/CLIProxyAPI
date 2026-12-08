@@ -9,7 +9,6 @@ import (
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/cache"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/thinking"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/util"
-
 )
 
 // Keep text signature carriers off the client-visible reasoning timeline. The

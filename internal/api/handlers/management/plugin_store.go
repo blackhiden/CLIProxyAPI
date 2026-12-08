@@ -12,7 +12,6 @@ import (
 	"time"
 
 	"github.com/MoeForge/moego/json"
-	"github.com/gin-gonic/gin"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/clienterror"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/htmlsanitize"
@@ -20,6 +19,7 @@ import (
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/pluginstore"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/util"
 	sdkconfig "github.com/blackhiden/CLIProxyAPI/v8/sdk/config"
+	"github.com/gin-gonic/gin"
 	log "github.com/sirupsen/logrus"
 	"gopkg.in/yaml.v3"
 )

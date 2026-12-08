@@ -3,7 +3,6 @@ package helps
 import (
 	"github.com/MoeForge/moego/ojson"
 	translatorcommon "github.com/blackhiden/CLIProxyAPI/v8/internal/translator/common"
-
 )
 
 var emptyGeminiUserTurnJSON = []byte(`{"role":"user","parts":[{"text":""}]}`)

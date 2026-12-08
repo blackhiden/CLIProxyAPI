@@ -9,8 +9,8 @@ import (
 	"testing"
 
 	"github.com/MoeForge/moego/base64"
-	"github.com/gin-gonic/gin"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
+	"github.com/gin-gonic/gin"
 	textunicode "golang.org/x/text/encoding/unicode"
 )
 

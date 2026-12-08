@@ -10,6 +10,7 @@ import (
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/registry"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/util"
 
+	"github.com/blackhiden/CLIProxyAPI/v8/internal/antigravitycatalog"
 	log "github.com/sirupsen/logrus"
 )
 
@@ -995,14 +996,13 @@ func extractGeminiConfigFromGetter(get func(string) ojson.Result, provider strin
 		}
 	}
 
-	var level, budget ojson.Result
+	var budget ojson.Result
 	for _, prefix := range prefixes {
-		if level.Type != ojson.String || strings.TrimSpace(level.String()) == "" {
-			if v := get(prefix + ".thinkingLevel"); v.Type == ojson.String && strings.TrimSpace(v.String()) != "" {
-				level = v
-			} else if v = get(prefix + ".thinking_level"); v.Type == ojson.String && strings.TrimSpace(v.String()) != "" {
-				level = v
-			}
+		if cfg := geminiThinkingLevelConfig(get(prefix + ".thinkingLevel")); hasThinkingConfig(cfg) {
+			return cfg
+		}
+		if cfg := geminiThinkingLevelConfig(get(prefix + ".thinking_level")); hasThinkingConfig(cfg) {
+			return cfg
 		}
 		if budget.Type != ojson.Number {
 			if v := get(prefix + ".thinkingBudget"); v.Type == ojson.Number {
@@ -1012,7 +1012,26 @@ func extractGeminiConfigFromGetter(get func(string) ojson.Result, provider strin
 			}
 		}
 	}
-	return geminiThinkingConfigFromValues(level, budget)
+	return geminiThinkingConfigFromValues(ojson.Result{}, budget)
+}
+
+func geminiThinkingLevelConfig(level ojson.Result) ThinkingConfig {
+	switch level.Type {
+	case ojson.String:
+		return thinkingConfigFromLevelString(level.String())
+	case ojson.Number:
+		code, ok := util.ParseExactJSONInt64(level)
+		if !ok {
+			return ThinkingConfig{}
+		}
+		mapped := antigravitycatalog.NormalizeThinkingLevelInt(code)
+		if mapped == "" {
+			return ThinkingConfig{}
+		}
+		return ThinkingConfig{Mode: ModeLevel, Level: ThinkingLevel(mapped)}
+	default:
+		return ThinkingConfig{}
+	}
 }
 
 func thinkingConfigFromLevelString(raw string) ThinkingConfig {
@@ -1034,10 +1053,8 @@ func thinkingConfigFromLevelString(raw string) ThinkingConfig {
 }
 
 func geminiThinkingConfigFromValues(level, budget ojson.Result) ThinkingConfig {
-	if level.Type == ojson.String {
-		if cfg := thinkingConfigFromLevelString(level.String()); hasThinkingConfig(cfg) {
-			return cfg
-		}
+	if cfg := geminiThinkingLevelConfig(level); hasThinkingConfig(cfg) {
+		return cfg
 	}
 	if budget.Type == ojson.Number {
 		value := int(budget.Int())

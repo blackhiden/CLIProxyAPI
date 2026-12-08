@@ -9,7 +9,6 @@ import (
 	_ "github.com/blackhiden/CLIProxyAPI/v8/internal/thinking/provider/claude"
 	_ "github.com/blackhiden/CLIProxyAPI/v8/internal/thinking/provider/codex"
 	_ "github.com/blackhiden/CLIProxyAPI/v8/internal/thinking/provider/openai"
-
 )
 
 func TestApplyThinkingWithModelInfoMapsCrossFamilyHighIntent(t *testing.T) {

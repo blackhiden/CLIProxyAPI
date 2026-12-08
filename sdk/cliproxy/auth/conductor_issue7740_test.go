@@ -10,11 +10,11 @@ import (
 	"time"
 
 	"github.com/MoeForge/moego/json"
-	"github.com/google/uuid"
 	internalconfig "github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/registry"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executionregistry"
 	cliproxyexecutor "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executor"
+	"github.com/google/uuid"
 )
 
 func TestIssue7740_ExecuteStream_BootstrapStopPreservesUpstreamHeaders(t *testing.T) {

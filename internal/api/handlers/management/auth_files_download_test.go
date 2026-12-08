@@ -8,8 +8,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/gin-gonic/gin"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
+	"github.com/gin-gonic/gin"
 )
 
 func TestDownloadAuthFile_ReturnsFile(t *testing.T) {

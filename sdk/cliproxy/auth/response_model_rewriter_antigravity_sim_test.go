@@ -7,7 +7,6 @@ import (
 
 	"github.com/MoeForge/moego/ojson"
 	gemresponses "github.com/blackhiden/CLIProxyAPI/v8/internal/translator/gemini/openai/responses"
-
 )
 
 func antigravityLiveSSEChunks(t *testing.T) [][]byte {

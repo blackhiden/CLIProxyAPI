@@ -14,7 +14,6 @@ import (
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/thinking"
 	translatorcommon "github.com/blackhiden/CLIProxyAPI/v8/internal/translator/common"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/util"
-
 )
 
 // ConvertClaudeRequestToOpenAI parses and transforms an Anthropic API request into OpenAI Chat Completions API format.

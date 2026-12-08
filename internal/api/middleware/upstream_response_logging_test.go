@@ -13,13 +13,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/gin-gonic/gin"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/interfaces"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/logging"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/runtime/executor/helps"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/api/handlers"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/api/handlers/claude"
+	"github.com/gin-gonic/gin"
 )
 
 func TestLocalErrorsAreSeparateFromUpstreamResponses(t *testing.T) {

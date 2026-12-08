@@ -11,7 +11,6 @@ import (
 	"github.com/MoeForge/moego/ojson"
 	translatorcommon "github.com/blackhiden/CLIProxyAPI/v8/internal/translator/common"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/util"
-
 )
 
 // Match the native Interactions SSE frame limit for the total buffered arguments.
@@ -463,7 +462,12 @@ func interactionsFunctionResponseStepToGeminiPart(step ojson.Result) []byte {
 	if id := firstNonEmptyInteractionString(step.Get("call_id").String(), step.Get("id").String()); id != "" {
 		_ = partDoc.Set("functionResponse.id", id)
 	}
-	setInteractionsGeminiFunctionResponseDoc(partDoc, "functionResponse.response", firstExistingInteractionResult(step, "result", "response"))
+	val := firstExistingInteractionResult(step, "result", "response")
+	if val.Type == ojson.String {
+		setInteractionsGeminiFunctionResponseDoc(partDoc, "functionResponse.response", val)
+	} else {
+		setGeminiFunctionResultContentDoc(partDoc, val)
+	}
 	return partDoc.Bytes()
 }
 

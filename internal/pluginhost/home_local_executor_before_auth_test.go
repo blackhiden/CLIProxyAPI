@@ -10,7 +10,6 @@ import (
 	"testing"
 
 	"github.com/MoeForge/moego/ojson"
-	"github.com/gin-gonic/gin"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/interfaces"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/api/handlers"
@@ -18,6 +17,7 @@ import (
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executionregistry"
 	sdkconfig "github.com/blackhiden/CLIProxyAPI/v8/sdk/config"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/pluginapi"
+	"github.com/gin-gonic/gin"
 )
 
 type homeBeforeAuthInterceptorFunc func(context.Context, pluginapi.RequestInterceptRequest) (pluginapi.RequestInterceptResponse, error)

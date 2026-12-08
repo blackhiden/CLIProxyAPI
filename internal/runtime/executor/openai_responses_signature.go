@@ -11,7 +11,6 @@ import (
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/signature"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/thinking"
 	cliproxyexecutor "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executor"
-
 )
 
 func openaiResponsesReasoningSummaryIsEmpty(summary ojson.Result) bool {

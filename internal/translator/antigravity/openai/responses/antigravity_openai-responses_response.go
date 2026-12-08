@@ -5,7 +5,6 @@ import (
 
 	"github.com/MoeForge/moego/ojson"
 	. "github.com/blackhiden/CLIProxyAPI/v8/internal/translator/gemini/openai/responses"
-
 )
 
 func ConvertAntigravityResponseToOpenAIResponses(ctx context.Context, modelName string, originalRequestRawJSON, requestRawJSON, rawJSON []byte, param *any) [][]byte {

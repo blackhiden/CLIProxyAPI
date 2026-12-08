@@ -12,7 +12,6 @@ import (
 	"time"
 	"unsafe"
 
-	"github.com/gin-gonic/gin"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/interfaces"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/logging"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/registry"
@@ -21,6 +20,7 @@ import (
 	coresession "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/session"
 	sdkconfig "github.com/blackhiden/CLIProxyAPI/v8/sdk/config"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/pluginapi"
+	"github.com/gin-gonic/gin"
 )
 
 type handlerInterceptorTestHost struct {

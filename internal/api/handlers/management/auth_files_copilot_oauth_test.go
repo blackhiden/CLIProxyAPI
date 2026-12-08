@@ -13,9 +13,9 @@ import (
 	"time"
 
 	"github.com/MoeForge/moego/json"
-	"github.com/gin-gonic/gin"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	sdkAuth "github.com/blackhiden/CLIProxyAPI/v8/sdk/auth"
+	"github.com/gin-gonic/gin"
 )
 
 func TestCopilotV8DeviceOAuth(t *testing.T) {

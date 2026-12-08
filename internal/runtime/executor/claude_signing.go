@@ -9,12 +9,11 @@ import (
 
 	"github.com/MoeForge/moego/json"
 	"github.com/MoeForge/moego/ojson"
-	xxHash64 "github.com/pierrec/xxHash/xxHash64"
 	claudeauth "github.com/blackhiden/CLIProxyAPI/v8/internal/auth/claude"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/util"
 	cliproxyauth "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
-
+	xxHash64 "github.com/pierrec/xxHash/xxHash64"
 )
 
 const (
@@ -674,7 +673,7 @@ func resolveClaudeKeyCloakConfig(cfg *config.Config, auth *cliproxyauth.Auth) *c
 					normalizedWords = append(normalizedWords, trimmed)
 				}
 			}
-			entrypoint, prefix := claudeauth.ReadMetadataHomeCloakExtensions(&auth.Metadata)
+			entrypoint, prefix, cacheTTL := claudeauth.ReadMetadataHomeCloakExtensions(&auth.Metadata)
 			return &config.CloakConfig{
 				Mode:                     strings.TrimSpace(mode),
 				StrictMode:               strictMode,
@@ -684,6 +683,7 @@ func resolveClaudeKeyCloakConfig(cfg *config.Config, auth *cliproxyauth.Auth) *c
 				CacheUserID:              cacheUserID,
 				Entrypoint:               entrypoint,
 				SystemPromptPrefix:       prefix,
+				CacheTTL:                 cacheTTL,
 			}
 		}
 	}

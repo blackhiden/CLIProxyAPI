@@ -9,9 +9,9 @@ import (
 	"strings"
 
 	"github.com/MoeForge/moego/json"
-	"github.com/gin-gonic/gin"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/clienterror"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
+	"github.com/gin-gonic/gin"
 	"gopkg.in/yaml.v3"
 )
 

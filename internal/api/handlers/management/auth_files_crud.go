@@ -17,7 +17,6 @@ import (
 
 	"github.com/MoeForge/moego/json"
 	"github.com/MoeForge/moego/ojson"
-	"github.com/gin-gonic/gin"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/auth/codex"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/clienterror"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
@@ -25,6 +24,7 @@ import (
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/util"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/watcher/synthesizer"
 	coreauth "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
+	"github.com/gin-gonic/gin"
 	log "github.com/sirupsen/logrus"
 )
 

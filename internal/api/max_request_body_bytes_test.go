@@ -13,9 +13,9 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/klauspost/compress/zstd"
 	proxyconfig "github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	sdkaccess "github.com/blackhiden/CLIProxyAPI/v8/sdk/access"
+	"github.com/klauspost/compress/zstd"
 )
 
 type countingBodyReader struct {

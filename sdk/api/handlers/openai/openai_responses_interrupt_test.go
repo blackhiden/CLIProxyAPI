@@ -16,8 +16,6 @@ import (
 
 	"github.com/MoeForge/moego/json"
 	"github.com/MoeForge/moego/ojson"
-	"github.com/gin-gonic/gin"
-	"github.com/gorilla/websocket"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/registry"
 	runtimeexecutor "github.com/blackhiden/CLIProxyAPI/v8/internal/runtime/executor"
@@ -25,7 +23,8 @@ import (
 	coreauth "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executionregistry"
 	coreexecutor "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executor"
-
+	"github.com/gin-gonic/gin"
+	"github.com/gorilla/websocket"
 )
 
 // TestResponsesInterruptInFlight verifies that a Codex response.interrupt sent while

@@ -9,12 +9,11 @@ import (
 	"time"
 
 	"github.com/MoeForge/moego/ojson"
-	"github.com/google/uuid"
 	applypatch "github.com/blackhiden/CLIProxyAPI/v8/internal/client/codex/apply-patch"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/signature"
 	translatorcommon "github.com/blackhiden/CLIProxyAPI/v8/internal/translator/common"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/util"
-
+	"github.com/google/uuid"
 )
 
 type interactionsToResponsesStreamState struct {

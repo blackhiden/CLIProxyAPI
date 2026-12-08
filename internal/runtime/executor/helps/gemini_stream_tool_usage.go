@@ -6,7 +6,6 @@ import (
 
 	"github.com/MoeForge/moego/ojson"
 	translatorcommon "github.com/blackhiden/CLIProxyAPI/v8/internal/translator/common"
-
 )
 
 type geminiFunctionCallCounter struct {

@@ -5,7 +5,6 @@ import (
 
 	"github.com/MoeForge/moego/ojson"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
-
 )
 
 // ShouldUseMaxCompletionTokensForModel reports whether the resolved model under an

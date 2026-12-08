@@ -7,8 +7,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/gorilla/websocket"
 	cliproxyexecutor "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executor"
+	"github.com/gorilla/websocket"
 )
 
 // Timeout exception (see docs/ARCHITECTURE.md §2.5): long-lived websocket

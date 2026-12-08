@@ -16,7 +16,6 @@ import (
 	"time"
 
 	"github.com/MoeForge/moego/ojson"
-	"github.com/gin-gonic/gin"
 	proxyconfig "github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/home"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/registry"
@@ -24,6 +23,7 @@ import (
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
 	sdkconfig "github.com/blackhiden/CLIProxyAPI/v8/sdk/config"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/pluginapi"
+	"github.com/gin-gonic/gin"
 )
 
 func registeredRouteEngine(t *testing.T, server *Server, method, path string) *gin.Engine {

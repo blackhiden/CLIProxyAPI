@@ -6,10 +6,10 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/fsnotify/fsnotify"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	sdkauth "github.com/blackhiden/CLIProxyAPI/v8/sdk/auth"
 	coreauth "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
+	"github.com/fsnotify/fsnotify"
 )
 
 // An external edit is read and queued; when the queue applies it, an in-place rewrite of the

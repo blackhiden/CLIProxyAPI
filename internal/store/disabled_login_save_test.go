@@ -7,8 +7,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/go-git/go-git/v6"
 	cliproxyauth "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
+	"github.com/go-git/go-git/v6"
 )
 
 func TestRemoteStoresDisabledLoginReachesTokenStorage(t *testing.T) {

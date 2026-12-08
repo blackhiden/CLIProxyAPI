@@ -13,8 +13,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/gin-gonic/gin"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/logging"
+	"github.com/gin-gonic/gin"
 )
 
 // benchPayload is a realistic Codex/Responses-over-WebSocket frame. It carries

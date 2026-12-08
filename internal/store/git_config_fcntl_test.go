@@ -9,8 +9,8 @@ import (
 	"os/exec"
 	"testing"
 
-	"github.com/go-git/go-git/v6"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
+	"github.com/go-git/go-git/v6"
 
 	"golang.org/x/sys/unix"
 )

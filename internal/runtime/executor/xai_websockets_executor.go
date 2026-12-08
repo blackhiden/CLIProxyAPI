@@ -17,13 +17,13 @@ import (
 
 	"github.com/MoeForge/moego/json"
 	"github.com/MoeForge/moego/ojson"
-	"github.com/gorilla/websocket"
 	xaiauth "github.com/blackhiden/CLIProxyAPI/v8/internal/auth/xai"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/runtime/executor/helps"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/util"
 	cliproxyauth "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
 	cliproxyexecutor "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executor"
+	"github.com/gorilla/websocket"
 	log "github.com/sirupsen/logrus"
 )
 

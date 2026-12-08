@@ -8,7 +8,6 @@ import (
 	"github.com/MoeForge/moego/ojson"
 	translatorcommon "github.com/blackhiden/CLIProxyAPI/v8/internal/translator/common"
 	sdktranslator "github.com/blackhiden/CLIProxyAPI/v8/sdk/translator"
-
 )
 
 func TestConvertOpenAIRequestToClaude_FileParts(t *testing.T) {

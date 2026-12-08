@@ -10,11 +10,11 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/klauspost/compress/zstd"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
 	sdkaccess "github.com/blackhiden/CLIProxyAPI/v8/sdk/access"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/pluginabi"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/pluginapi"
+	"github.com/klauspost/compress/zstd"
 )
 
 // Decoding runs before authentication, so what it allocates, produces and runs at once is bounded.
@@ -257,8 +257,10 @@ func (a *accessAdapter) Authenticate(ctx context.Context, r *http.Request) (resu
 			return nil, sdkaccess.NewInternalAuthError("failed to read plugin auth request body", errReadAll)
 		}
 		cfg := a.host.currentRuntimeConfig()
-		// With image generation disabled the image handlers answer 404 before reading the body.
-		imagesOff := cfg != nil && cfg.DisableImageGeneration == config.DisableImageGenerationAll && strings.HasPrefix(r.URL.Path, "/v1/images/")
+		// Match OpenAI images handler eligibility: skip body decoding when global image
+		// generation is disabled and no active credential overrides it to an enabled mode.
+		authMgr := a.host.currentAuthManager()
+		imagesOff := cfg != nil && cfg.DisableImageGeneration == config.DisableImageGenerationAll && (authMgr == nil || !authMgr.HasImageGenerationEnabledOverride()) && strings.HasPrefix(r.URL.Path, "/v1/images/")
 		if encoding := strings.TrimSpace(headers.Get("Content-Encoding")); encoding != "" && !strings.EqualFold(encoding, "identity") && strings.Count(encoding, ",") < maxAuthContentCodings && !imagesOff && handlerDecodesBody(r) {
 			// Decoding runs before authentication, so it is bounded; a slot is held until the plugin call finishes.
 			var releaseSlot func()

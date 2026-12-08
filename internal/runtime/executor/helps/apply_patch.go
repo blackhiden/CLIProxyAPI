@@ -8,7 +8,6 @@ import (
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/util"
 	cliproxyexecutor "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executor"
 	sdktranslator "github.com/blackhiden/CLIProxyAPI/v8/sdk/translator"
-
 )
 
 // ApplyPatchUpstreamErrorMessage deliberately excludes upstream JSON and patch text.

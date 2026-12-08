@@ -12,8 +12,8 @@ import (
 	"testing/synctest"
 	"time"
 
-	"github.com/redis/go-redis/v9"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
+	"github.com/redis/go-redis/v9"
 )
 
 func TestManagedSubscriberOrdinaryTrafficDoesNotRenewHeartbeat(t *testing.T) {

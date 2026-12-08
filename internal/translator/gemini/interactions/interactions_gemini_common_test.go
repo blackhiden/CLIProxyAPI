@@ -9,7 +9,6 @@ import (
 	"github.com/MoeForge/moego/ojson"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/runtime/executor/helps"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/signature"
-
 )
 
 func TestConvertInteractionsRequestToGeminiStringInput(t *testing.T) {

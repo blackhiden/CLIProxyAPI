@@ -8,8 +8,8 @@ import (
 	"testing"
 
 	"github.com/MoeForge/moego/json"
-	"github.com/gin-gonic/gin"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/config"
+	"github.com/gin-gonic/gin"
 )
 
 func TestPatchClaudeKeyFingerprintProfile(t *testing.T) {

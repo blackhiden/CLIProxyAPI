@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	tls "github.com/refraction-networking/utls"
 	sdkconfig "github.com/blackhiden/CLIProxyAPI/v8/sdk/config"
+	tls "github.com/refraction-networking/utls"
 )
 
 type claudeTestDialer struct {

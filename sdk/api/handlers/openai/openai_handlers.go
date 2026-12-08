@@ -16,7 +16,6 @@ import (
 
 	"github.com/MoeForge/moego/json"
 	"github.com/MoeForge/moego/ojson"
-	"github.com/gin-gonic/gin"
 	codexmodels "github.com/blackhiden/CLIProxyAPI/v8/internal/client/codex/models"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/clienterror"
 	. "github.com/blackhiden/CLIProxyAPI/v8/internal/constant"
@@ -25,7 +24,7 @@ import (
 	responsesconverter "github.com/blackhiden/CLIProxyAPI/v8/internal/translator/openai/openai/responses"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/util"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/api/handlers"
-
+	"github.com/gin-gonic/gin"
 )
 
 // OpenAIAPIHandler contains the handlers for OpenAI API endpoints.

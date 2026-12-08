@@ -7,9 +7,9 @@ import (
 	"time"
 
 	"github.com/MoeForge/moego/ojson"
-	"github.com/gin-gonic/gin"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/registry"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/thinking"
+	"github.com/gin-gonic/gin"
 )
 
 // HomeModelsLoader loads scoped models when Home mode is active.

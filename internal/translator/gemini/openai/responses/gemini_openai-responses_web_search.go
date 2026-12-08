@@ -10,7 +10,6 @@ import (
 	"github.com/MoeForge/moego/ojson"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/registry"
 	translatorcommon "github.com/blackhiden/CLIProxyAPI/v8/internal/translator/common"
-
 )
 
 // ModelSupportsWebSearch checks whether the given model supports native web search,

@@ -5,7 +5,6 @@ import (
 
 	"github.com/MoeForge/moego/ojson"
 	toolschema "github.com/blackhiden/CLIProxyAPI/v8/internal/client/codex/tool-schema"
-
 )
 
 // IsCodexUserAgent reports whether headers contain a User-Agent indicating a Codex client.
@@ -23,6 +22,16 @@ func NormalizeCodexToolIntegerTypes(body []byte, headers http.Header) []byte {
 // from number to integer for Codex clients directly on doc in place.
 func NormalizeCodexToolIntegerTypesDoc(doc *ojson.Doc, headers http.Header) bool {
 	return toolschema.NormalizeCodexToolIntegerTypesDoc(doc, headers)
+}
+
+// CodexToolIntegerNormalizationOptions customizes in-place Codex tool integer
+// normalization on an *ojson.Doc.
+type CodexToolIntegerNormalizationOptions = toolschema.CodexToolIntegerNormalizationOptions
+
+// NormalizeCodexToolIntegerTypesDocWithOptions normalizes specified tool parameter
+// declarations from number to integer on doc in place using opts.
+func NormalizeCodexToolIntegerTypesDocWithOptions(doc *ojson.Doc, headers http.Header, opts CodexToolIntegerNormalizationOptions) bool {
+	return toolschema.NormalizeCodexToolIntegerTypesDocWithOptions(doc, headers, opts)
 }
 
 // NormalizeCodexToolSchemas inspects function tools in a Codex request payload

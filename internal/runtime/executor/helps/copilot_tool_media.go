@@ -4,8 +4,8 @@ import (
 	"strings"
 
 	"github.com/MoeForge/moego/ojson"
-	"github.com/google/uuid"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/translator/common"
+	"github.com/google/uuid"
 )
 
 // RelayChatToolMedia only rewrites media inside actual tool results. In

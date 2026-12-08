@@ -8,10 +8,10 @@ import (
 	"strings"
 
 	"github.com/MoeForge/moego/json"
-	"github.com/gin-gonic/gin"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/auth/vertex"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/clienterror"
 	coreauth "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
+	"github.com/gin-gonic/gin"
 )
 
 // ImportVertexCredential handles uploading a Vertex service account JSON and saving it as an auth record.

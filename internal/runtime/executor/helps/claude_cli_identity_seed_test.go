@@ -7,7 +7,6 @@ import (
 	"github.com/MoeForge/moego/ojson"
 	claudeauth "github.com/blackhiden/CLIProxyAPI/v8/internal/auth/claude"
 	cliproxyauth "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
-
 )
 
 func TestEnsureClaudeCLIFingerprintIdentitySynthesizesStableSources(t *testing.T) {

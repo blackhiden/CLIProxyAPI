@@ -13,7 +13,6 @@ import (
 	applypatch "github.com/blackhiden/CLIProxyAPI/v8/internal/client/codex/apply-patch"
 	translatorcommon "github.com/blackhiden/CLIProxyAPI/v8/internal/translator/common"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/util"
-
 )
 
 type claudeToResponsesState struct {

@@ -8,7 +8,6 @@ import (
 	_ "github.com/blackhiden/CLIProxyAPI/v8/internal/thinking/provider/claude"
 	_ "github.com/blackhiden/CLIProxyAPI/v8/internal/thinking/provider/openai"
 	openaiclaude "github.com/blackhiden/CLIProxyAPI/v8/internal/translator/openai/claude"
-
 )
 
 func TestApplyThinking_ClaudeEnabledWithOutputConfigEffort(t *testing.T) {
