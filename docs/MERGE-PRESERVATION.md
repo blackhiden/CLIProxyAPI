@@ -840,6 +840,11 @@ the merge.
   instead of per handler; §3.8 and the §4 checklist were updated accordingly. The `frontend` and
   `cpauk` submodule pointers were untouched by the merge, and `static/management.html` was not
   replaced. All 14 preservation items were re-verified.
+- **2026-12-10** — Resolved the active upstream conflict set with the fork module path
+  `github.com/blackhiden/CLIProxyAPI/v8`. Upstream Google Ultra additions were combined with
+  existing fork imports and behavior. OAuth `oauthSessionProxyURLFromContext` and
+  `oauthProxyOverride`, v8 API-key-name persistence, Live Flow, compose defaults, RESP/TCP
+  fixes, and request-timeout preservation were re-verified after conflict resolution.
 
 ---
 
