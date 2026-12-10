@@ -587,6 +587,13 @@ if cfg.CPAForkLiveFlowEnabled {
 4. Config files drop the fork-specific key → **restore `cpa-fork-liveflow-enabled: true`**
 5. FORK-ONLY markers removed → **restore all markers**
 
+**Large-request filter invariant:** `flowRequestEligible` must recognize prompt-bearing
+fields (`prompt`, `messages`, `input`, or `contents`) in the bounded leading JSON
+prefix even when a large request makes that prefix incomplete JSON. Sniffing must
+not change the complete body replayed to the request handler. The regression test
+`TestFlowVizMiddlewarePublishesLifecycleForLargePromptBody` covers long Messages and
+Responses requests, including routed model `kr/claude-sonnet-4.5-agentic`.
+
 **Verify after merge:**
 
 ```bash
@@ -603,6 +610,7 @@ grep -c 'cfg.CPAForkLiveFlowEnabled' internal/api/server.go  # expect >= 1
 
 # 4. Run tests
 go test ./internal/api/ -run TestFlowHub -v
+go test ./internal/api/ -run TestFlowVizMiddlewarePublishesLifecycleForLargePromptBody -count=1
 go build -o /tmp/test-cpa ./cmd/server  # must compile
 ```
 

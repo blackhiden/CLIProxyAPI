@@ -361,6 +361,24 @@ func flowPromptFieldPresent(value gjson.Result) bool {
 	return true
 }
 
+func flowPromptStringPrefixPresent(sniff []byte, fields ...string) bool {
+	candidate := append([]byte(nil), sniff...)
+	trailingEscapes := 0
+	for i := len(candidate) - 1; i >= 0 && candidate[i] == '\\'; i-- {
+		trailingEscapes++
+	}
+	if trailingEscapes%2 != 0 {
+		candidate = append(candidate, '\\')
+	}
+	candidate = append(candidate, '"', '}')
+	for _, field := range fields {
+		if flowPromptFieldPresent(gjson.GetBytes(candidate, field)) {
+			return true
+		}
+	}
+	return false
+}
+
 // flowRequestEligible limits Live Flow to generation traffic. Chat Completions
 // is always eligible; other application routes need a prompt-bearing field.
 // Management, OAuth, authentication, and token routes are always excluded.
@@ -376,14 +394,20 @@ func flowRequestEligible(path string, sniff []byte) bool {
 		strings.Contains(path, "/token") {
 		return false
 	}
-	if len(sniff) == 0 || !gjson.ValidBytes(sniff) {
+	if len(sniff) == 0 {
 		return false
 	}
 	root := gjson.ParseBytes(sniff)
-	return flowPromptFieldPresent(root.Get("prompt")) ||
+	if flowPromptFieldPresent(root.Get("prompt")) ||
 		flowPromptFieldPresent(root.Get("messages")) ||
 		flowPromptFieldPresent(root.Get("input")) ||
-		flowPromptFieldPresent(root.Get("contents"))
+		flowPromptFieldPresent(root.Get("contents")) {
+		return true
+	}
+	if gjson.ValidBytes(sniff) {
+		return false
+	}
+	return flowPromptStringPrefixPresent(sniff, "prompt", "messages", "input", "contents")
 }
 
 func flowRequestIsEligible(c *gin.Context) bool {

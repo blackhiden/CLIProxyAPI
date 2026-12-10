@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Resolved the active upstream merge conflicts by preserving the
   `github.com/blackhiden/CLIProxyAPI/v8` module path and combining upstream Google Ultra
   additions with existing fork OAuth proxy, configuration, and model integration code.
+- Fixed Live Flow eligibility for large prompt-bearing requests. CPA now classifies
+  the bounded, potentially incomplete JSON prefix instead of requiring a complete
+  JSON document, so `started`/`completed` events still reach Keeper for long
+  `/messages` and `/responses` requests without altering the body forwarded upstream.
 
 ---
 
