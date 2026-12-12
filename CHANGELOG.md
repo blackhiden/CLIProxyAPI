@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Resolved the 2026-12-12 upstream sync (`60c4f9a73`) conflicts by keeping the fork module
+  path `github.com/blackhiden/CLIProxyAPI/v8` and the union of upstream and fork imports.
 - Resolved the active upstream merge conflicts by preserving the
   `github.com/blackhiden/CLIProxyAPI/v8` module path and combining upstream Google Ultra
   additions with existing fork OAuth proxy, configuration, and model integration code.

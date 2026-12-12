@@ -853,6 +853,17 @@ the merge.
   existing fork imports and behavior. OAuth `oauthSessionProxyURLFromContext` and
   `oauthProxyOverride`, v8 API-key-name persistence, Live Flow, compose defaults, RESP/TCP
   fixes, and request-timeout preservation were re-verified after conflict resolution.
+- **2026-12-12** — Recorded the upstream `60c4f9a73` sync (`feat(vertex): stream function call
+  arguments for responses and native gemini`). All 11 conflicts were import blocks; each was
+  resolved as the union of both sides with every module path rewritten to
+  `github.com/blackhiden/CLIProxyAPI/v8`. Upstream's newly used imports were kept
+  (`internal/runtime/executor/helps`, `sdk/api/handlers`, `internal/signature/signaturetest`,
+  `sdk/cliproxy/session`, `internal/translator/openai/interactions/responses`,
+  `internal/registry`, `internal/thinking`, `github.com/google/uuid`, `internal/signature`,
+  `internal/cache`). Auto-merged upstream files that still carried the upstream module path were
+  rewritten to the fork path so the tree compiles. The `frontend` and `cpauk` submodule pointers
+  were untouched, and `static/management.html` was not replaced. All 14 preservation items were
+  re-verified; `go build ./...` and the affected package tests pass.
 
 ---
 
