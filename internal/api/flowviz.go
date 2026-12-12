@@ -26,16 +26,18 @@ import (
 )
 
 // flowEvent is the bounded, metadata-only record mirrored for each request.
-// It intentionally excludes prompts, bodies, headers, and credentials.
+// It intentionally excludes prompts, bodies, headers, and credentials; the
+// optional API key name is a display label, never the key.
 type flowEvent struct {
-	ID        string `json:"id"`
-	Timestamp int64  `json:"ts"`
-	Event     string `json:"event"`
-	Method    string `json:"method"`
-	Path      string `json:"path"`
-	Model     string `json:"model,omitempty"`
-	Status    int    `json:"status"`
-	LatencyMs int64  `json:"latency_ms"`
+	ID         string `json:"id"`
+	Timestamp  int64  `json:"ts"`
+	Event      string `json:"event"`
+	Method     string `json:"method"`
+	Path       string `json:"path"`
+	Model      string `json:"model,omitempty"`
+	APIKeyName string `json:"api_key_name,omitempty"`
+	Status     int    `json:"status"`
+	LatencyMs  int64  `json:"latency_ms"`
 }
 
 const (
@@ -513,10 +515,59 @@ func sniffFlowModel(c *gin.Context, hub *flowHub) {
 	}
 }
 
+// flowRequestAPIKey extracts the raw client API key from the request headers or
+// query, mirroring the config-access provider's credential sources. The value is
+// used only to resolve a display name and is never published.
+func flowRequestAPIKey(c *gin.Context) string {
+	if c == nil || c.Request == nil {
+		return ""
+	}
+	if auth := strings.TrimSpace(c.Request.Header.Get("Authorization")); auth != "" {
+		if parts := strings.SplitN(auth, " ", 2); len(parts) == 2 && strings.EqualFold(parts[0], "bearer") {
+			return strings.TrimSpace(parts[1])
+		}
+		return auth
+	}
+	if key := strings.TrimSpace(c.Request.Header.Get("X-Api-Key")); key != "" {
+		return key
+	}
+	if key := strings.TrimSpace(c.Request.Header.Get("X-Goog-Api-Key")); key != "" {
+		return key
+	}
+	if c.Request.URL != nil {
+		if key := strings.TrimSpace(c.Request.URL.Query().Get("key")); key != "" {
+			return key
+		}
+		if key := strings.TrimSpace(c.Request.URL.Query().Get("auth_token")); key != "" {
+			return key
+		}
+	}
+	return ""
+}
+
+// flowAPIKeyName resolves the configured display name for the request's client
+// API key. Only the name is published; the raw key never leaves the process.
+func (s *Server) flowAPIKeyName(c *gin.Context) string {
+	cfg := s.getConfig()
+	if cfg == nil || len(cfg.APIKeyNames) == 0 {
+		return ""
+	}
+	rawKey := flowRequestAPIKey(c)
+	if rawKey == "" {
+		return ""
+	}
+	return strings.TrimSpace(cfg.APIKeyNames[rawKey])
+}
+
 // flowVizMiddleware mirrors lifecycle metadata into the hub. It emits started
 // before the request handler runs and completed after it returns, allowing live
 // viewers to show in-flight work without reading prompts or request bodies.
-func flowVizMiddleware(hub *flowHub) gin.HandlerFunc {
+// The optional name resolver supplies the configured API key display name.
+func flowVizMiddleware(hub *flowHub, nameResolvers ...func(*gin.Context) string) gin.HandlerFunc {
+	resolveName := func(*gin.Context) string { return "" }
+	if len(nameResolvers) > 0 && nameResolvers[0] != nil {
+		resolveName = nameResolvers[0]
+	}
 	return func(c *gin.Context) {
 		if c.Request != nil && (strings.EqualFold(c.GetHeader("Upgrade"), "websocket") || c.Request.URL.Path == "/live-flow/ws") {
 			c.Next()
@@ -536,14 +587,16 @@ func flowVizMiddleware(hub *flowHub) gin.HandlerFunc {
 		if modelStr == "" && incomplete != true {
 			modelStr = flowRegistryFallbackModel(c)
 		}
+		apiKeyName := resolveName(c)
 
 		hub.publish(flowEvent{
-			ID:        logging.GetGinRequestID(c),
-			Timestamp: start.UnixMilli(),
-			Event:     flowEventStarted,
-			Method:    c.Request.Method,
-			Path:      c.FullPath(),
-			Model:     modelStr,
+			ID:         logging.GetGinRequestID(c),
+			Timestamp:  start.UnixMilli(),
+			Event:      flowEventStarted,
+			Method:     c.Request.Method,
+			Path:       c.FullPath(),
+			Model:      modelStr,
+			APIKeyName: apiKeyName,
 		})
 
 		c.Next()
@@ -556,14 +609,15 @@ func flowVizMiddleware(hub *flowHub) gin.HandlerFunc {
 		}
 
 		hub.publish(flowEvent{
-			ID:        logging.GetGinRequestID(c),
-			Timestamp: time.Now().UnixMilli(),
-			Event:     flowEventCompleted,
-			Method:    c.Request.Method,
-			Path:      c.FullPath(),
-			Model:     modelStr,
-			Status:    status,
-			LatencyMs: time.Since(start).Milliseconds(),
+			ID:         logging.GetGinRequestID(c),
+			Timestamp:  time.Now().UnixMilli(),
+			Event:      flowEventCompleted,
+			Method:     c.Request.Method,
+			Path:       c.FullPath(),
+			Model:      modelStr,
+			APIKeyName: apiKeyName,
+			Status:     status,
+			LatencyMs:  time.Since(start).Milliseconds(),
 		})
 	}
 }
