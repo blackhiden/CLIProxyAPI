@@ -864,6 +864,17 @@ the merge.
   rewritten to the fork path so the tree compiles. The `frontend` and `cpauk` submodule pointers
   were untouched, and `static/management.html` was not replaced. All 14 preservation items were
   re-verified; `go build ./...` and the affected package tests pass.
+- **2026-12-14** — Recorded the upstream `4481f7901` (`v8.1.25`) sync. The 32 conflicts were
+  import blocks except three code hunks: `config_v8.go` combined upstream's
+  `CredentialConfigPaths` refactor with the fork's `api-key-names` and `request-timeout` path
+  entries; `docker-compose.yml` kept the fork's host networking and added upstream's `TZ`;
+  `conductor_cooldown.go` kept `SetQuotaBackoffConfig` alongside upstream's
+  `RefreshPolicyForConfig`. The fork's quota-backoff jitter was preserved, and
+  `TestQuotaWindowMatchesStandaloneForPersistedOverflow` now disables jitter for determinism.
+  Auto-merged upstream files that still carried the upstream module path were rewritten to the
+  fork path. The `frontend` and `cpauk` submodule pointers were untouched, and
+  `static/management.html` was not replaced. All 14 preservation items were re-verified;
+  `go build ./...`, `go vet`, and the affected package tests pass.
 
 ---
 
