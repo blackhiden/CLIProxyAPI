@@ -3,6 +3,7 @@ package api
 import (
 	"context"
 	"encoding/json"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -258,6 +259,76 @@ func TestFlowVizMiddlewarePublishesStartBeforeCompletion(t *testing.T) {
 	completed := readFlowEvent(t, ch)
 	if completed.Event != flowEventCompleted || completed.Model != "gpt-5" || completed.Status != http.StatusOK {
 		t.Fatalf("unexpected HTTP completed event: %+v", completed)
+	}
+}
+
+func TestFlowVizMiddlewarePublishesLifecycleForLargePromptBody(t *testing.T) {
+	const model = "kr/claude-sonnet-4.5-agentic"
+	inputHeader := `{"model":"` + model + `","input":"`
+	escapedInput := inputHeader + strings.Repeat("x", flowModelSniffCap-len(inputHeader)-1) + `\"tail"}`
+	cases := []struct {
+		name string
+		path string
+		body string
+	}{
+		{
+			name: "messages",
+			path: "/v1/messages",
+			body: `{"model":"` + model + `","messages":[{"role":"user","content":"` + strings.Repeat("x", flowModelSniffCap) + `"}]}`,
+		},
+		{
+			name: "responses input",
+			path: "/v1/responses",
+			body: `{"model":"` + model + `","input":"` + strings.Repeat("x", flowModelSniffCap) + `"}`,
+		},
+		{
+			name: "responses input ending in an escape",
+			path: "/v1/responses",
+			body: escapedInput,
+		},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			if len(tc.body) <= flowModelSniffCap {
+				t.Fatalf("test body length = %d, want greater than %d", len(tc.body), flowModelSniffCap)
+			}
+
+			hub := newFlowHub()
+			ch := hub.subscribe()
+			defer hub.unsubscribe(ch)
+
+			var receivedBody []byte
+			var readErr error
+			engine := gin.New()
+			engine.Use(flowVizMiddleware(hub))
+			engine.Handle(http.MethodPost, tc.path, func(c *gin.Context) {
+				receivedBody, readErr = io.ReadAll(c.Request.Body)
+				c.Status(http.StatusOK)
+			})
+
+			recorder := httptest.NewRecorder()
+			request := httptest.NewRequest(http.MethodPost, tc.path, strings.NewReader(tc.body))
+			request.Header.Set("Content-Type", "application/json")
+			engine.ServeHTTP(recorder, request)
+
+			started := readFlowEvent(t, ch)
+			completed := readFlowEvent(t, ch)
+			for _, event := range []flowEvent{started, completed} {
+				if event.Model != model {
+					t.Fatalf("event model = %q, want routed model", event.Model)
+				}
+			}
+			if started.Event != flowEventStarted || completed.Event != flowEventCompleted {
+				t.Fatalf("unexpected lifecycle: started=%+v completed=%+v", started, completed)
+			}
+			if readErr != nil {
+				t.Fatalf("read replayed request body: %v", readErr)
+			}
+			if string(receivedBody) != tc.body {
+				t.Fatalf("request body changed during sniffing: got %d bytes, want %d", len(receivedBody), len(tc.body))
+			}
+		})
 	}
 }
 

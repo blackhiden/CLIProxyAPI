@@ -14,6 +14,7 @@ import (
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/managementasset"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/redisqueue"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/runtime/executor"
+	"github.com/blackhiden/CLIProxyAPI/v8/internal/runtime/executor/helps"
 	responsesclaude "github.com/blackhiden/CLIProxyAPI/v8/internal/translator/claude/openai/responses"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/util"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/api/handlers/openai"
@@ -129,6 +130,9 @@ func (s *Server) UpdateClientsContext(ctx context.Context, cfg *config.Config) b
 
 	if oldCfg != nil && !reflect.DeepEqual(oldCfg.Antigravity.ConnectionPool, cfg.Antigravity.ConnectionPool) {
 		executor.ResetAntigravityTransports()
+	}
+	if oldCfg != nil && !reflect.DeepEqual(oldCfg.Meta.ConnectionPool, cfg.Meta.ConnectionPool) {
+		helps.ResetMetaTransports()
 	}
 
 	if s.handlers != nil && s.handlers.AuthManager != nil {

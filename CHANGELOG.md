@@ -9,9 +9,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Merged `upstream/main` at `4481f7901` (`v8.1.25`) into `dev`: 40 commits, 2,165 files
+  changed (+30,976 / -22,757) between the previous sync point `60c4f9a73` and the upstream
+  head. The 32 conflicted files were resolved by keeping the fork module path
+  `github.com/blackhiden/CLIProxyAPI/v8`, retaining upstream's new imports, and preserving the
+  fork's `api-key-names` and `request-timeout` v8 path mappings. The fork's quota-backoff
+  jitter was preserved; the upstream exact-value test now disables jitter for determinism.
+  Auto-merged upstream files that still carried the upstream module path were rewritten to the
+  fork path.
+- Resolved the 2026-12-12 upstream sync (`60c4f9a73`) conflicts by keeping the fork module
+  path `github.com/blackhiden/CLIProxyAPI/v8` and the union of upstream and fork imports.
 - Resolved the active upstream merge conflicts by preserving the
   `github.com/blackhiden/CLIProxyAPI/v8` module path and combining upstream Google Ultra
   additions with existing fork OAuth proxy, configuration, and model integration code.
+- Fixed Live Flow eligibility for large prompt-bearing requests. CPA now classifies
+  the bounded, potentially incomplete JSON prefix instead of requiring a complete
+  JSON document, so `started`/`completed` events still reach Keeper for long
+  `/messages` and `/responses` requests without altering the body forwarded upstream.
 
 ---
 

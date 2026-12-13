@@ -587,6 +587,13 @@ if cfg.CPAForkLiveFlowEnabled {
 4. Config files drop the fork-specific key → **restore `cpa-fork-liveflow-enabled: true`**
 5. FORK-ONLY markers removed → **restore all markers**
 
+**Large-request filter invariant:** `flowRequestEligible` must recognize prompt-bearing
+fields (`prompt`, `messages`, `input`, or `contents`) in the bounded leading JSON
+prefix even when a large request makes that prefix incomplete JSON. Sniffing must
+not change the complete body replayed to the request handler. The regression test
+`TestFlowVizMiddlewarePublishesLifecycleForLargePromptBody` covers long Messages and
+Responses requests, including routed model `kr/claude-sonnet-4.5-agentic`.
+
 **Verify after merge:**
 
 ```bash
@@ -603,6 +610,7 @@ grep -c 'cfg.CPAForkLiveFlowEnabled' internal/api/server.go  # expect >= 1
 
 # 4. Run tests
 go test ./internal/api/ -run TestFlowHub -v
+go test ./internal/api/ -run TestFlowVizMiddlewarePublishesLifecycleForLargePromptBody -count=1
 go build -o /tmp/test-cpa ./cmd/server  # must compile
 ```
 
@@ -845,6 +853,28 @@ the merge.
   existing fork imports and behavior. OAuth `oauthSessionProxyURLFromContext` and
   `oauthProxyOverride`, v8 API-key-name persistence, Live Flow, compose defaults, RESP/TCP
   fixes, and request-timeout preservation were re-verified after conflict resolution.
+- **2026-12-12** — Recorded the upstream `60c4f9a73` sync (`feat(vertex): stream function call
+  arguments for responses and native gemini`). All 11 conflicts were import blocks; each was
+  resolved as the union of both sides with every module path rewritten to
+  `github.com/blackhiden/CLIProxyAPI/v8`. Upstream's newly used imports were kept
+  (`internal/runtime/executor/helps`, `sdk/api/handlers`, `internal/signature/signaturetest`,
+  `sdk/cliproxy/session`, `internal/translator/openai/interactions/responses`,
+  `internal/registry`, `internal/thinking`, `github.com/google/uuid`, `internal/signature`,
+  `internal/cache`). Auto-merged upstream files that still carried the upstream module path were
+  rewritten to the fork path so the tree compiles. The `frontend` and `cpauk` submodule pointers
+  were untouched, and `static/management.html` was not replaced. All 14 preservation items were
+  re-verified; `go build ./...` and the affected package tests pass.
+- **2026-12-14** — Recorded the upstream `4481f7901` (`v8.1.25`) sync. The 32 conflicts were
+  import blocks except three code hunks: `config_v8.go` combined upstream's
+  `CredentialConfigPaths` refactor with the fork's `api-key-names` and `request-timeout` path
+  entries; `docker-compose.yml` kept the fork's host networking and added upstream's `TZ`;
+  `conductor_cooldown.go` kept `SetQuotaBackoffConfig` alongside upstream's
+  `RefreshPolicyForConfig`. The fork's quota-backoff jitter was preserved, and
+  `TestQuotaWindowMatchesStandaloneForPersistedOverflow` now disables jitter for determinism.
+  Auto-merged upstream files that still carried the upstream module path were rewritten to the
+  fork path. The `frontend` and `cpauk` submodule pointers were untouched, and
+  `static/management.html` was not replaced. All 14 preservation items were re-verified;
+  `go build ./...`, `go vet`, and the affected package tests pass.
 
 ---
 

@@ -282,7 +282,7 @@ func NewServer(cfg *config.Config, authManager *auth.Manager, accessManager *sdk
 	// Instantiate the flow hub and attach middleware+observer when enabled.
 	if cfg.CPAForkLiveFlowEnabled {
 		s.flowHub = newFlowHub()
-		engine.Use(flowVizMiddleware(s.flowHub))
+		engine.Use(flowVizMiddleware(s.flowHub, s.flowAPIKeyName))
 		handlers.SetFlowObserver(newFlowWSObserver(s.flowHub))
 	}
 
