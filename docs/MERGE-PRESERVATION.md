@@ -875,6 +875,17 @@ the merge.
   fork path. The `frontend` and `cpauk` submodule pointers were untouched, and
   `static/management.html` was not replaced. All 14 preservation items were re-verified;
   `go build ./...`, `go vet`, and the affected package tests pass.
+- **2026-12-19** — Recorded the upstream `4bcc50d0f` (`v8.1.31`) sync. The 68 conflicts were
+  import blocks except two code hunks: `internal/config/sdk_config.go` kept the fork's
+  `request-timeout`/`hard-request-deadline` fields alongside upstream's `cooldown-status-code`
+  field and `EffectiveCooldownStatusCode` helper; `openai_responses_websocket_requests.go`
+  kept the fork issue URL with upstream's `string` `mergedInput`. Upstream's
+  `translatorcommon.WithClaudeTopLevelSystemItems` replaces the fork's
+  `responsesclaude.WithTopLevelSystemItems` call in `claude_executor_tokens.go`. Auto-merged
+  upstream files that still carried the upstream module path were rewritten to the fork path.
+  The `frontend` and `cpauk` submodule pointers were untouched, and `static/management.html`
+  was not replaced. All 14 preservation items were re-verified; `go build ./...`, `go vet`,
+  and the affected package tests pass.
 
 ---
 

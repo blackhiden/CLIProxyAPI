@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Merged `upstream/main` at `4bcc50d0f` (`v8.1.31`) into `dev`: 58 commits, 648 files
+  changed (+54,305 / -5,493) between the previous sync point `4481f7901` and the upstream
+  head. The 68 conflicted files were resolved by keeping the fork module path
+  `github.com/blackhiden/CLIProxyAPI/v8`, retaining upstream's new imports, and combining
+  the fork's `request-timeout` fields with upstream's `cooldown-status-code` setting in
+  `internal/config/sdk_config.go`. Upstream's `translatorcommon.WithClaudeTopLevelSystemItems`
+  supersedes the fork's `responsesclaude.WithTopLevelSystemItems` call in
+  `claude_executor_tokens.go`. Auto-merged upstream files that still carried the upstream
+  module path were rewritten to the fork path.
 - Merged `upstream/main` at `4481f7901` (`v8.1.25`) into `dev`: 40 commits, 2,165 files
   changed (+30,976 / -22,757) between the previous sync point `60c4f9a73` and the upstream
   head. The 32 conflicted files were resolved by keeping the fork module path
