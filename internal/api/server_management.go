@@ -203,6 +203,9 @@ func (s *Server) registerManagementRoutes() {
 		mgmt.GET("/status", s.mgmt.GetStatus)
 		mgmt.GET("/quota-status", s.mgmt.GetQuotaStatus)
 	}
+	if s.pluginHost != nil {
+		s.pluginHost.UpdateReservedManagementRoutes(s.registeredManagementRouteKeys())
+	}
 }
 
 func (s *Server) managementAvailabilityMiddleware() gin.HandlerFunc {

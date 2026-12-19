@@ -225,7 +225,7 @@ func (h *Host) interceptRequest(ctx context.Context, req pluginapi.RequestInterc
 				}
 				current.StatusCode = resp.StatusCode
 				current.ResponseHeaders = cloneHeader(resp.ResponseHeaders)
-				current.ResponseBody = bytes.Clone(resp.ResponseBody)
+				current.ResponseBody = adapterBody(resp.ResponseBody, interceptor)
 				break
 			}
 		}
@@ -289,7 +289,7 @@ func (h *Host) ObserveWebSocketResponseEventExcept(ctx context.Context, event pl
 			continue
 		}
 		next := event
-		next.Payload = bytes.Clone(event.Payload)
+		next.Payload = adapterBody(event.Payload, observer)
 		next.Metadata = cloneInterceptorMetadata(event.Metadata)
 		// Optional plugin event audit log: record per-plugin WS events when
 		// enabled. Opt-in via plugins.audit-log-enabled. Payload and metadata
