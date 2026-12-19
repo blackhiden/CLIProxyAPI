@@ -11,12 +11,11 @@ import (
 	"github.com/MoeForge/moego/ojson"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/runtime/executor/helps"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/thinking"
-	responsesclaude "github.com/blackhiden/CLIProxyAPI/v8/internal/translator/claude/openai/responses"
+	translatorcommon "github.com/blackhiden/CLIProxyAPI/v8/internal/translator/common"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/util"
 	cliproxyauth "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/auth"
 	cliproxyexecutor "github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/executor"
 	sdktranslator "github.com/blackhiden/CLIProxyAPI/v8/sdk/translator"
-
 	log "github.com/sirupsen/logrus"
 )
 
@@ -40,8 +39,8 @@ func (e *ClaudeExecutor) CountTokens(ctx context.Context, auth *cliproxyauth.Aut
 	to := sdktranslator.FromString("claude")
 	// Local estimation sends nothing upstream, so in-place system turns gain no
 	// cache benefit; keep the top-level shape its request validation accepts.
-	if from == sdktranslator.FormatOpenAIResponse {
-		ctx = responsesclaude.WithTopLevelSystemItems(ctx, true)
+	if from == sdktranslator.FormatOpenAIResponse || from == sdktranslator.FormatOpenAI {
+		ctx = translatorcommon.WithClaudeTopLevelSystemItems(ctx, true)
 	}
 
 	originalPayload := req.Payload

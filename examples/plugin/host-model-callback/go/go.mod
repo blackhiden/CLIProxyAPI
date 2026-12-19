@@ -1,7 +1,15 @@
-module github.com/blackhiden/CLIProxyAPI/v7/examples/plugin/host-model-callback/go
+module github.com/blackhiden/CLIProxyAPI/v8/examples/plugin/host-model-callback/go
 
 go 1.26.10
 
-require github.com/blackhiden/CLIProxyAPI/v7 v7.0.0
+require (
+	github.com/MoeForge/moego v0.1.0-alpha.6
+	github.com/blackhiden/CLIProxyAPI/v8 v8.0.0
+)
 
-replace github.com/blackhiden/CLIProxyAPI/v7 => ../../../..
+require (
+	golang.org/x/sys v0.49.0 // indirect
+	google.golang.org/protobuf v1.34.1 // indirect
+)
+
+replace github.com/blackhiden/CLIProxyAPI/v8 => ../../../..
