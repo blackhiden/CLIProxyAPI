@@ -887,6 +887,16 @@ the merge.
   was not replaced. All 14 preservation items were re-verified; `go build ./...`, `go vet`,
   and the affected package tests pass.
 
+- **2026-12-20** — Recorded the upstream `bdfbde680` sync (26 commits after `v8.1.32`). The 7
+  conflicts were import blocks; each was resolved as the union of both sides with every module
+  path rewritten to `github.com/blackhiden/CLIProxyAPI/v8`. Upstream's newly used imports were
+  kept (`internal/util`, `internal/registry`, `internal/runtime/executor/helps`,
+  `sdk/cliproxy/session`, `sdk/cliproxy/usage`,
+  `internal/translator/antigravity/claude`). Auto-merged upstream files that still carried the
+  upstream module path were rewritten to the fork path. The `frontend` and `cpauk` submodule
+  pointers were untouched, and `static/management.html` was not replaced. All 14 preservation
+  items were re-verified; `go build ./...`, `go vet`, and the affected package tests pass.
+
 ---
 
 ## 7. Troubleshooting: cpa-usage-keeper reports `connection reset by peer`

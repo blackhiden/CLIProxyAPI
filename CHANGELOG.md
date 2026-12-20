@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Merged `upstream/main` at `bdfbde680` into `dev`: 26 commits after `v8.1.32`. The 7
+  conflicted files were import blocks resolved by keeping the fork module path
+  `github.com/blackhiden/CLIProxyAPI/v8` and the union of upstream and fork imports.
+  Auto-merged upstream files that still carried the upstream module path were rewritten to the
+  fork path.
 - Merged `upstream/main` at `4bcc50d0f` (`v8.1.31`) into `dev`: 58 commits, 648 files
   changed (+54,305 / -5,493) between the previous sync point `4481f7901` and the upstream
   head. The 68 conflicted files were resolved by keeping the fork module path
