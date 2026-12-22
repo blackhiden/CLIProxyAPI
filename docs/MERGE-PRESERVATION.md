@@ -896,6 +896,20 @@ the merge.
   upstream module path were rewritten to the fork path. The `frontend` and `cpauk` submodule
   pointers were untouched, and `static/management.html` was not replaced. All 14 preservation
   items were re-verified; `go build ./...`, `go vet`, and the affected package tests pass.
+- **2026-12-22** — Recorded the upstream `fb3ba1e15` (`v8.1.35`) sync. The 14 conflicts were
+  import blocks; each was resolved as the union of both sides with every module path rewritten
+  to `github.com/blackhiden/CLIProxyAPI/v8`. Upstream's newly used imports were kept
+  (`baseauth` `internal/auth`, `internal/httpfetch`, `internal/pluginabi`,
+  `internal/pluginhost`, `internal/translator/common`, `sdk/cliproxy/usage`, `sdk/translator`,
+  `internal/util`). Auto-merged upstream files that still carried the upstream module path were
+  rewritten to the fork path. The `frontend` and `cpauk` submodule pointers were untouched by the
+  merge, and `static/management.html` was not replaced. All 14 preservation items were
+  re-verified; `go build ./...`, `go vet`, and the full package test suite pass. Two upstream
+  test issues were adjusted without changing production behavior: upstream's new `rootHasher`
+  private scratch copy is recorded in `internal/util/nocopy_invariant_test.go`, and the new
+  error-log parity test normalizes header line order before comparing because both formatters
+  iterate a Go map. The watcher-based packages need a fresh inotify namespace on hosts whose
+  `fs.inotify.max_user_watches` is already saturated; all tests pass under `unshare -Ur`.
 
 ---
 

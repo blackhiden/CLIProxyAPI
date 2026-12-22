@@ -163,6 +163,7 @@ func (s *ConfigSynthesizer) synthesizeGeminiKeyEntries(ctx *SynthesisContext, en
 		if entry.Priority != 0 {
 			attrs["priority"] = strconv.Itoa(entry.Priority)
 		}
+		credentials.ApplyAccountID(entry.AccountID, attrs)
 		credentials.ApplyWeight(entry.Weight, attrs)
 		if base != "" {
 			attrs["base_url"] = base
@@ -233,6 +234,7 @@ func (s *ConfigSynthesizer) synthesizeClaudeKeys(ctx *SynthesisContext) []Config
 		if ck.Priority != 0 {
 			attrs["priority"] = strconv.Itoa(ck.Priority)
 		}
+		credentials.ApplyAccountID(ck.AccountID, attrs)
 		credentials.ApplyWeight(ck.Weight, attrs)
 		if base != "" {
 			attrs["base_url"] = base
@@ -316,6 +318,7 @@ func (s *ConfigSynthesizer) synthesizeCodexStyleKeys(ctx *SynthesisContext, entr
 		if entry.Priority != 0 {
 			attrs["priority"] = strconv.Itoa(entry.Priority)
 		}
+		credentials.ApplyAccountID(entry.AccountID, attrs)
 		credentials.ApplyWeight(entry.Weight, attrs)
 		if baseURL != "" {
 			attrs["base_url"] = baseURL
@@ -398,6 +401,11 @@ func (s *ConfigSynthesizer) synthesizeOpenAICompat(ctx *SynthesisContext) []Conf
 			if compat.Priority != 0 {
 				attrs["priority"] = strconv.Itoa(compat.Priority)
 			}
+			accountID := strings.TrimSpace(entry.AccountID)
+			if accountID == "" {
+				accountID = strings.TrimSpace(compat.AccountID)
+			}
+			credentials.ApplyAccountID(accountID, attrs)
 			credentials.ApplyWeight(entry.Weight, attrs)
 			if key != "" {
 				attrs["api_key"] = key
@@ -450,6 +458,7 @@ func (s *ConfigSynthesizer) synthesizeOpenAICompat(ctx *SynthesisContext) []Conf
 			if compat.Priority != 0 {
 				attrs["priority"] = strconv.Itoa(compat.Priority)
 			}
+			credentials.ApplyAccountID(compat.AccountID, attrs)
 			if hash := diff.ComputeOpenAICompatModelsHash(compat.Models); hash != "" {
 				attrs["models_hash"] = hash
 			}
@@ -506,6 +515,7 @@ func (s *ConfigSynthesizer) synthesizeVertexCompat(ctx *SynthesisContext) []Conf
 		if compat.Priority != 0 {
 			attrs["priority"] = strconv.Itoa(compat.Priority)
 		}
+		credentials.ApplyAccountID(compat.AccountID, attrs)
 		credentials.ApplyWeight(compat.Weight, attrs)
 		if key != "" {
 			attrs["api_key"] = key
