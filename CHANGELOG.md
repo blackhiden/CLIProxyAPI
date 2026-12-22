@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Merged `upstream/main` at `fb3ba1e15` (`v8.1.35`) into `dev`: 24 commits, 198 files changed
+  (+23,562 / -1,200) after the previous sync point `bdfbde680`. The 14 conflicted files were
+  import blocks resolved by keeping the fork module path
+  `github.com/blackhiden/CLIProxyAPI/v8` and the union of upstream and fork imports.
+  Auto-merged upstream files that still carried the upstream module path were rewritten to the
+  fork path. Recorded the reviewed scratch-buffer copy introduced by upstream's session hasher in
+  `internal/util/nocopy_invariant_test.go`, and made the new error-log header parity test
+  deterministic by sorting header lines before comparison.
 - Merged `upstream/main` at `bdfbde680` into `dev`: 26 commits after `v8.1.32`. The 7
   conflicted files were import blocks resolved by keeping the fork module path
   `github.com/blackhiden/CLIProxyAPI/v8` and the union of upstream and fork imports.
