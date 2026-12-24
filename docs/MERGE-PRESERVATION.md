@@ -910,6 +910,22 @@ the merge.
   error-log parity test normalizes header line order before comparing because both formatters
   iterate a Go map. The watcher-based packages need a fresh inotify namespace on hosts whose
   `fs.inotify.max_user_watches` is already saturated; all tests pass under `unshare -Ur`.
+- **2026-12-24** — Recorded the upstream `8dbe34fb5` (`v8.1.37`) sync (26 commits, 134 files
+  changed). The 13 conflicts were import blocks; each was resolved as the union of both sides with
+  every module path rewritten to `github.com/blackhiden/CLIProxyAPI/v8`. Upstream's newly used
+  imports were kept (`internal/auth/antigravity`, `internal/auth/devin`, `internal/util`,
+  `internal/runtime/executor/helps`, `sdk/cliproxy/usage`, `sdk/cliproxy/auth`,
+  `github.com/sirupsen/logrus` and its `hooks/test`). Three fork imports became unused in the
+  merged code and were dropped: `sdk/proxyutil` in `cmd/fetch_devin_models/main.go`,
+  `internal/thinking` in `internal/runtime/executor/helps/claude_tool_choice.go`, and `logrus` in
+  `internal/signature/gemini_sanitize.go` (upstream now logs through `util.LogWithRequestID`).
+  Auto-merged upstream files that still carried the upstream module path were rewritten to the
+  fork path. Upstream's Antigravity unified PKCE login and Devin API-key catalog changes were
+  incorporated; the fork's `oauthProxyOverride` funnel, Live Flow, `api-key-names` v8 paths,
+  request-timeout fields, RESP/TCP fixes, and compose defaults were untouched by the merge. The
+  `frontend` and `cpauk` submodule pointers were untouched, and `static/management.html` was not
+  replaced. All 14 preservation items were re-verified; `go build ./...`, `go vet`, and the full
+  package test suite pass.
 
 ---
 

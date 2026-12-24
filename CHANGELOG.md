@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Merged `upstream/main` at `8dbe34fb5` (`v8.1.37`) into `dev`: 26 commits, 134 files changed
+  (+8,142 / -962) after the previous sync point `fb3ba1e15`. The 13 conflicted files were import
+  blocks resolved by keeping the fork module path `github.com/blackhiden/CLIProxyAPI/v8` and the
+  union of upstream and fork imports; imports that became unused in the merged code
+  (`sdk/proxyutil` in `cmd/fetch_devin_models`, `internal/thinking` in `claude_tool_choice.go`,
+  `logrus` in `internal/signature/gemini_sanitize.go`) were dropped. Auto-merged upstream files
+  that still carried the upstream module path were rewritten to the fork path. Upstream's
+  Antigravity unified PKCE login and Devin API-key catalog changes were incorporated while the
+  fork's OAuth proxy override, Live Flow, `api-key-names`, and request-timeout behavior stayed
+  intact.
 - Merged `upstream/main` at `fb3ba1e15` (`v8.1.35`) into `dev`: 24 commits, 198 files changed
   (+23,562 / -1,200) after the previous sync point `bdfbde680`. The 14 conflicted files were
   import blocks resolved by keeping the fork module path
