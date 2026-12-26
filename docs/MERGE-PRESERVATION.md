@@ -926,6 +926,24 @@ the merge.
   `frontend` and `cpauk` submodule pointers were untouched, and `static/management.html` was not
   replaced. All 14 preservation items were re-verified; `go build ./...`, `go vet`, and the full
   package test suite pass.
+- **2026-12-26** — Recorded the upstream `41c5a7007` (`v8.1.38`) sync (13 commits, 112 files
+  changed). The 11 conflicts were ten import blocks plus the `reviewedInPlaceByteWrites` entry
+  for `sdk/cliproxy/session/identity.go`; each import block was resolved as the union of both
+  sides with every module path rewritten to `github.com/blackhiden/CLIProxyAPI/v8`, and the map
+  entry kept the fork's reviewed description (both sides record a single in-place write).
+  Upstream's newly used imports were kept (`sdk/cliproxy/usage`, `sdk/api/handlers`,
+  `internal/translator/claude/gemini`, `sdk/cliproxy/session`, `internal/logging`,
+  `github.com/gin-gonic/gin`). Auto-merged upstream files that still carried the upstream module
+  path were rewritten to the fork path (14 files). Upstream's configurable Claude minimum native
+  client version, Antigravity unified OAuth guards, Codex live caller scope, and upstream usage
+  observer changes were incorporated; the fork's `oauthProxyOverride` funnel, Live Flow,
+  `api-key-names` v8 paths, request-timeout fields, RESP/TCP fixes, and compose defaults were
+  untouched by the merge. The `frontend` and `cpauk` submodule pointers were untouched, and
+  `static/management.html` was not replaced. All 14 preservation items were re-verified.
+  `go build ./...` and `go vet` pass (only the pre-existing `internal/pluginhost/host_test.go`
+  lock-copy warning); the full package test suite passes, with the watcher-dependent packages
+  (`cmd/server`, `internal/watcher`, `sdk/cliproxy`) verified under `unshare -Ur` because the
+  host's inotify `max_user_instances` is saturated by desktop processes.
 
 ---
 
