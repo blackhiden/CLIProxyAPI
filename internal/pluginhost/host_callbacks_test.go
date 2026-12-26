@@ -17,6 +17,7 @@ import (
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/interfaces"
 	"github.com/blackhiden/CLIProxyAPI/v8/internal/logging"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/api/handlers"
+	"github.com/blackhiden/CLIProxyAPI/v8/sdk/cliproxy/usage"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/pluginabi"
 	"github.com/blackhiden/CLIProxyAPI/v8/sdk/pluginapi"
 	"github.com/gin-gonic/gin"
@@ -82,7 +83,8 @@ func TestHostHTTPDoCallbackRestoresRegisteredRequestContext(t *testing.T) {
 	host.mu.Lock()
 	host.runtimeConfig = &config.Config{SDKConfig: config.SDKConfig{RequestLog: true}}
 	host.mu.Unlock()
-	callbackID, closeCallback := host.openCallbackContext(ctx)
+	var observer usage.UpstreamObserver
+	callbackID, closeCallback := host.openCallbackContext(observer.WithContext(ctx))
 	defer closeCallback()
 
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -107,6 +109,9 @@ func TestHostHTTPDoCallbackRestoresRegisteredRequestContext(t *testing.T) {
 		t.Fatalf("callFromPlugin() error = %v", errCall)
 	}
 
+	if target := observer.Snapshot(); target.UpstreamEndpoint != "POST /" || target.UpstreamOrigin != server.URL || target.UpstreamTransport != "http" {
+		t.Errorf("callback destination = %+v", target)
+	}
 	rawAPIRequest, okRequest := ginCtx.Get("API_REQUEST")
 	if !okRequest {
 		t.Fatal("API_REQUEST was not captured on the original Gin context")

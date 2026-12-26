@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Merged `upstream/main` at `41c5a7007` (`v8.1.38`) into `dev`: 13 commits, 112 files changed
+  (+8,815 / -556) after the previous sync point `8dbe34fb5`. The 11 conflicted files were ten
+  import blocks plus the `reviewedInPlaceByteWrites` entry for
+  `sdk/cliproxy/session/identity.go`; each import block kept the union of both sides with the
+  fork module path `github.com/blackhiden/CLIProxyAPI/v8`, and the map entry kept the fork's
+  reviewed description. Auto-merged upstream files that still carried the upstream module path
+  were rewritten to the fork path. Upstream's configurable Claude minimum native client version,
+  Antigravity unified OAuth guards, Codex live caller scope, and upstream usage observer changes
+  were incorporated while the fork's OAuth proxy override, Live Flow, `api-key-names`, and
+  request-timeout behavior stayed intact.
 - Merged `upstream/main` at `8dbe34fb5` (`v8.1.37`) into `dev`: 26 commits, 134 files changed
   (+8,142 / -962) after the previous sync point `fb3ba1e15`. The 13 conflicted files were import
   blocks resolved by keeping the fork module path `github.com/blackhiden/CLIProxyAPI/v8` and the
