@@ -944,6 +944,27 @@ the merge.
   lock-copy warning); the full package test suite passes, with the watcher-dependent packages
   (`cmd/server`, `internal/watcher`, `sdk/cliproxy`) verified under `unshare -Ur` because the
   host's inotify `max_user_instances` is saturated by desktop processes.
+- **2026-12-28** — Recorded the upstream `3fd0027da` sync (22 commits, 126 files changed,
+  +9,872 / -1,898 after `41c5a7007`). The 29 conflicts were import blocks; each was resolved as the
+  union of both sides with every module path rewritten to `github.com/blackhiden/CLIProxyAPI/v8`.
+  Four imports became unused in the merged code and were dropped: `github.com/google/uuid` in
+  `sdk/cliproxy/auth/selector.go` and `sdk/cliproxy/auth/conductor_selection.go` (upstream removed
+  `emitSessionBindingOutcome`), `internal/auth/antigravity` in
+  `internal/runtime/executor/helps/antigravity_grounding_urls.go` (upstream centralized
+  account-track handling in `sdk/auth/antigravityhttp`), and `internal/runtime/executor/helps` in
+  `sdk/cliproxy/service_models.go` (upstream moved model catalog publication into the SDK).
+  Auto-merged upstream files that still carried the upstream module path were rewritten to the fork
+  path. Upstream's centralized account-track helpers, Antigravity onboarding track and alias
+  grants, plugin renewal of owned credentials, shared refresh-eligibility policy, injectable model
+  catalog source with SDK publication, builtin OpenAI Responses registry, Claude cloaked request
+  key order, Responses `sequence_number` renumbering, and v8 OAuth status `auth_id` were
+  incorporated; the fork's `oauthProxyOverride` funnel, Live Flow, `api-key-names` v8 paths,
+  request-timeout fields, provider-level OpenAI-compatible proxy, RESP/TCP fixes, and compose
+  defaults were untouched by the merge. The `frontend` and `cpauk` submodule pointers were
+  untouched, and `static/management.html` was not replaced. All 14 preservation items plus the
+  provider-level proxy feature were re-verified. `go build ./...` and `go vet` pass (only the
+  pre-existing `internal/pluginhost/host_test.go` lock-copy warning); the full package test suite
+  passes.
 
 ---
 

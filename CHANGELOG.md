@@ -20,6 +20,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Merged `upstream/main` at `3fd0027da` into `dev`: 22 commits, 126 files changed
+  (+9,872 / -1,898) after the previous sync point `41c5a7007` (`v8.1.38`). The 29 conflicted files
+  were import blocks; each was resolved as the union of both sides with every module path
+  rewritten to `github.com/blackhiden/CLIProxyAPI/v8`. Four imports that became unused in the
+  merged code were dropped: `github.com/google/uuid` in `sdk/cliproxy/auth/selector.go` and
+  `sdk/cliproxy/auth/conductor_selection.go` (upstream removed `emitSessionBindingOutcome`),
+  `internal/auth/antigravity` in `internal/runtime/executor/helps/antigravity_grounding_urls.go`
+  (upstream centralized account-track handling in `sdk/auth/antigravityhttp`), and
+  `internal/runtime/executor/helps` in `sdk/cliproxy/service_models.go` (upstream moved model
+  catalog publication into the SDK). Auto-merged upstream files that still carried the upstream
+  module path were rewritten to the fork path. Upstream's centralized account-track helpers,
+  Antigravity onboarding track and alias grants, plugin renewal of owned credentials, shared
+  refresh-eligibility policy, injectable model catalog source with SDK publication, builtin OpenAI
+  Responses registry, Claude cloaked request key order, Responses `sequence_number` renumbering,
+  and v8 OAuth status `auth_id` were incorporated while the fork's OAuth proxy override, Live
+  Flow, `api-key-names`, request-timeout, provider-level proxy, RESP/TCP fixes, and compose
+  defaults stayed intact.
 - Merged `upstream/main` at `41c5a7007` (`v8.1.38`) into `dev`: 13 commits, 112 files changed
   (+8,815 / -556) after the previous sync point `8dbe34fb5`. The 11 conflicted files were ten
   import blocks plus the `reviewedInPlaceByteWrites` entry for
