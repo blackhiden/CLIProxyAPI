@@ -69,6 +69,61 @@ func TestGetOpenAICompatIncludesDisableCooling(t *testing.T) {
 	}
 }
 
+func TestOpenAICompatProviderProxyAuthIndexMatchesSynthesizedCredential(t *testing.T) {
+	t.Parallel()
+
+	cfg := &config.Config{
+		OpenAICompatibility: []config.OpenAICompatibility{
+			{
+				Name:     "Local Router",
+				BaseURL:  "http://127.0.0.1:20128/v1",
+				ProxyURL: "socks5://provider.example:1080",
+				APIKeyEntries: []config.OpenAICompatibilityAPIKey{
+					{APIKey: "inherited-key"},
+					{APIKey: "override-key", ProxyURL: "direct"},
+				},
+			},
+		},
+	}
+	synthesized, errSynthesize := synthesizer.NewConfigSynthesizer().Synthesize(&synthesizer.SynthesisContext{
+		Config:      cfg,
+		IDGenerator: synthesizer.NewStableIDGenerator(),
+	})
+	if errSynthesize != nil {
+		t.Fatalf("synthesize config credentials: %v", errSynthesize)
+	}
+	if len(synthesized) != 2 {
+		t.Fatalf("synthesized credentials = %d, want 2", len(synthesized))
+	}
+
+	manager := coreauth.NewManager(nil, nil, nil)
+	wantIndexes := map[string]string{}
+	for _, auth := range synthesized {
+		if _, errRegister := manager.Register(context.Background(), auth); errRegister != nil {
+			t.Fatalf("register synthesized credential: %v", errRegister)
+		}
+		wantIndexes[auth.Attributes["api_key"]] = auth.EnsureIndex()
+		expectedProxy := "socks5://provider.example:1080"
+		if auth.Attributes["api_key"] == "override-key" {
+			expectedProxy = "direct"
+		}
+		if auth.ProxyURL != expectedProxy {
+			t.Fatalf("auth %s proxy = %q, want %q", auth.Attributes["api_key"], auth.ProxyURL, expectedProxy)
+		}
+	}
+	h := &Handler{cfg: cfg, authManager: manager}
+
+	entries := h.openAICompatibilityWithAuthIndex()
+	if len(entries) != 1 || entries[0].ProxyURL != "socks5://provider.example:1080" || len(entries[0].APIKeyEntries) != 2 {
+		t.Fatalf("OpenAI compatibility entries = %#v", entries)
+	}
+	for _, entry := range entries[0].APIKeyEntries {
+		if got, want := entry.AuthIndex, wantIndexes[entry.APIKey]; got != want {
+			t.Fatalf("auth index for %s = %q, want %q", entry.APIKey, got, want)
+		}
+	}
+}
+
 func TestOpenAICompatKeyAuthIndexMatchesSynthesizedCredentialAfterProxyChange(t *testing.T) {
 	t.Parallel()
 

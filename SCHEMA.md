@@ -8,6 +8,8 @@ object storage.
 ## Management API
 
 - The management API exposes v8 endpoints beneath `/v8/management`.
+- v8 API-key provider groups may define shared defaults such as `proxy-url` and
+  `connection-pool`; an explicit key-level field overrides the group default.
 - Auth credential files are listed through `/credentials` and their supported
   models through `/credentials/models`.
 - Credential model verification is a non-persistent operator action using

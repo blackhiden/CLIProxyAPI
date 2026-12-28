@@ -83,6 +83,9 @@ func describeOpenAICompatibilityUpdate(oldEntry, newEntry config.OpenAICompatibi
 	if oldEntry.SupportPromptCacheKey != newEntry.SupportPromptCacheKey {
 		details = append(details, fmt.Sprintf("support-prompt-cache-key %t -> %t", oldEntry.SupportPromptCacheKey, newEntry.SupportPromptCacheKey))
 	}
+	if openAICompatProxyURLChanged(oldEntry, newEntry) {
+		details = append(details, "proxy-url updated")
+	}
 	if !optionalBoolEqual(oldEntry.DisableCooling, newEntry.DisableCooling) {
 		details = append(details, fmt.Sprintf("disable-cooling %s -> %s", formatOptionalBool(oldEntry.DisableCooling), formatOptionalBool(newEntry.DisableCooling)))
 	}
@@ -108,6 +111,21 @@ func describeOpenAICompatibilityUpdate(oldEntry, newEntry config.OpenAICompatibi
 		return ""
 	}
 	return "(" + strings.Join(details, ", ") + ")"
+}
+
+func openAICompatProxyURLChanged(oldEntry, newEntry config.OpenAICompatibility) bool {
+	if strings.TrimSpace(oldEntry.ProxyURL) != strings.TrimSpace(newEntry.ProxyURL) {
+		return true
+	}
+	if len(oldEntry.APIKeyEntries) != len(newEntry.APIKeyEntries) {
+		return false
+	}
+	for i := range oldEntry.APIKeyEntries {
+		if oldEntry.EffectiveProxyURL(&oldEntry.APIKeyEntries[i]) != newEntry.EffectiveProxyURL(&newEntry.APIKeyEntries[i]) {
+			return true
+		}
+	}
+	return false
 }
 
 func openAICompatAccountIDChanged(oldEntry, newEntry config.OpenAICompatibility) bool {

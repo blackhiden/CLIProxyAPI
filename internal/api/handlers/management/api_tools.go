@@ -1168,10 +1168,10 @@ func resolveOpenAICompatAPIKeyProxyURL(cfg *config.Config, auth *coreauth.Auth, 
 				for j := range compat.APIKeyEntries {
 					entry := &compat.APIKeyEntries[j]
 					if strings.EqualFold(strings.TrimSpace(entry.APIKey), apiKey) {
-						return strings.TrimSpace(entry.ProxyURL)
+						return compat.EffectiveProxyURL(entry)
 					}
 				}
-				return ""
+				return compat.EffectiveProxyURL(nil)
 			}
 		}
 	}

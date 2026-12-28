@@ -43,6 +43,24 @@ func TestDiffOpenAICompatibility(t *testing.T) {
 	expectContains(t, changes, "provider updated: provider-a (api-keys 1 -> 2, models 1 -> 2, headers updated)")
 }
 
+func TestDiffOpenAICompatibilityProxyURL(t *testing.T) {
+	oldList := []config.OpenAICompatibility{{
+		Name:          "provider-a",
+		APIKeyEntries: []config.OpenAICompatibilityAPIKey{{APIKey: "key-a"}},
+	}}
+	newList := []config.OpenAICompatibility{{
+		Name:          "provider-a",
+		ProxyURL:      "socks5://provider.example:1080",
+		APIKeyEntries: []config.OpenAICompatibilityAPIKey{{APIKey: "key-a"}},
+	}}
+	changes := DiffOpenAICompatibility(oldList, newList)
+	expectContains(t, changes, "provider updated: provider-a (proxy-url updated)")
+
+	newList[0].APIKeyEntries[0].ProxyURL = "direct"
+	changes = DiffOpenAICompatibility(oldList, newList)
+	expectContains(t, changes, "provider updated: provider-a (proxy-url updated)")
+}
+
 func TestDiffOpenAICompatibilityPromptCacheKey(t *testing.T) {
 	oldList := []config.OpenAICompatibility{{Name: "provider-a", SupportPromptCacheKey: false}}
 	newList := []config.OpenAICompatibility{{Name: "provider-a", SupportPromptCacheKey: true}}

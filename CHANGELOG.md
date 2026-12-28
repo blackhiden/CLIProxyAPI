@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Provider-level proxy for OpenAI-compatible providers**: OpenAI-compatible v8
+  provider groups now accept a shared `proxy-url` that is inherited by every key,
+  while an explicit key-level `proxy-url` continues to override the provider
+  default. Credential synthesis, auth-index mapping, configuration validation,
+  change details, and config examples include the group default. The
+  `/ai-providers` frontend exposes the provider proxy with its inheritance hint,
+  preserves the setting across provider/key edits, and uses the effective proxy
+  for connectivity and model-discovery probes.
+
 ### Fixed
 
 - Merged `upstream/main` at `41c5a7007` (`v8.1.38`) into `dev`: 13 commits, 112 files changed

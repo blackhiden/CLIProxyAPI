@@ -1552,6 +1552,10 @@ type OpenAICompatibility struct {
 	// BaseURL is the base URL for the external OpenAI-compatible API endpoint.
 	BaseURL string `yaml:"base-url" json:"base-url"`
 
+	// ProxyURL is the provider-group default proxy for its API keys.
+	// A key-level proxy-url overrides this value.
+	ProxyURL string `yaml:"proxy-url,omitempty" json:"proxy-url,omitempty"`
+
 	// APIKeyEntries defines API keys with optional per-key proxy configuration.
 	APIKeyEntries []OpenAICompatibilityAPIKey `yaml:"api-key-entries,omitempty" json:"api-key-entries,omitempty"`
 
@@ -1583,6 +1587,16 @@ type OpenAICompatibility struct {
 // CompatibilityIdentity returns the fields used to select a provider group.
 func (c OpenAICompatibility) CompatibilityIdentity() (string, string, bool) {
 	return c.Name, c.BaseURL, c.Disabled
+}
+
+// EffectiveProxyURL returns the key's explicit proxy, or the provider-group default.
+func (c OpenAICompatibility) EffectiveProxyURL(entry *OpenAICompatibilityAPIKey) string {
+	if entry != nil {
+		if proxyURL := strings.TrimSpace(entry.ProxyURL); proxyURL != "" {
+			return proxyURL
+		}
+	}
+	return strings.TrimSpace(c.ProxyURL)
 }
 
 // OpenAICompatibilityAPIKey represents an API key configuration with optional proxy setting.
