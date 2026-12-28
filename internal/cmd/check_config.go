@@ -486,6 +486,14 @@ func validateProviderRoutes(cfg *config.Config, report *CheckConfigReport) {
 				Message: errBase.Error(),
 			})
 		}
+		if errProxy := validateProxySetting(compat.ProxyURL); errProxy != nil {
+			report.Errors = append(report.Errors, CheckConfigDiagnostic{
+				Stage:   "routing",
+				Code:    "invalid_proxy_url",
+				Field:   prefix + ".proxy-url",
+				Message: errProxy.Error(),
+			})
+		}
 		for j := range compat.APIKeyEntries {
 			if errProxy := validateProxySetting(compat.APIKeyEntries[j].ProxyURL); errProxy != nil {
 				report.Errors = append(report.Errors, CheckConfigDiagnostic{

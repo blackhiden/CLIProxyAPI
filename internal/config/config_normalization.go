@@ -375,9 +375,11 @@ func (cfg *Config) SanitizeOpenAICompatibility() {
 		e.AccountID = strings.TrimSpace(e.AccountID)
 		e.Prefix = normalizeModelPrefix(e.Prefix)
 		e.BaseURL = strings.TrimSpace(e.BaseURL)
+		e.ProxyURL = strings.TrimSpace(e.ProxyURL)
 		e.Headers = NormalizeHeaders(e.Headers)
 		for j := range e.APIKeyEntries {
 			e.APIKeyEntries[j].AccountID = strings.TrimSpace(e.APIKeyEntries[j].AccountID)
+			e.APIKeyEntries[j].ProxyURL = strings.TrimSpace(e.APIKeyEntries[j].ProxyURL)
 		}
 		if e.BaseURL == "" {
 			// Skip providers with no base-url; treated as removed

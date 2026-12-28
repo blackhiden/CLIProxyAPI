@@ -376,7 +376,7 @@ func (s *ConfigSynthesizer) synthesizeOpenAICompat(ctx *SynthesisContext) []Conf
 		for j := range compat.APIKeyEntries {
 			entry := &compat.APIKeyEntries[j]
 			key := strings.TrimSpace(entry.APIKey)
-			proxyURL := strings.TrimSpace(entry.ProxyURL)
+			proxyURL := compat.EffectiveProxyURL(entry)
 			effectivePool := openAICompatConnectionPool(compat, entry)
 			idKind := fmt.Sprintf("openai-compatibility:%s", providerName)
 			idParts := []string{key, base, proxyURL}
@@ -436,8 +436,12 @@ func (s *ConfigSynthesizer) synthesizeOpenAICompat(ctx *SynthesisContext) []Conf
 		// Fallback: create entry without API key if no APIKeyEntries
 		if createdEntries == 0 {
 			effectivePool := openAICompatConnectionPool(compat, nil)
+			proxyURL := compat.EffectiveProxyURL(nil)
 			idKind := fmt.Sprintf("openai-compatibility:%s", providerName)
 			idParts := []string{base}
+			if proxyURL != "" {
+				idParts = append(idParts, proxyURL)
+			}
 			if poolID := config.FormatConnectionPoolDedupID(effectivePool); poolID != "" {
 				idParts = append(idParts, poolID)
 			}
@@ -469,6 +473,7 @@ func (s *ConfigSynthesizer) synthesizeOpenAICompat(ctx *SynthesisContext) []Conf
 				Label:               compat.Name,
 				Prefix:              prefix,
 				Status:              coreauth.StatusActive,
+				ProxyURL:            proxyURL,
 				Attributes:          attrs,
 				Metadata:            metadata,
 				CreatedAt:           now,

@@ -944,6 +944,27 @@ the merge.
   lock-copy warning); the full package test suite passes, with the watcher-dependent packages
   (`cmd/server`, `internal/watcher`, `sdk/cliproxy`) verified under `unshare -Ur` because the
   host's inotify `max_user_instances` is saturated by desktop processes.
+- **2026-12-28** — Recorded the upstream `3fd0027da` sync (22 commits, 126 files changed,
+  +9,872 / -1,898 after `41c5a7007`). The 29 conflicts were import blocks; each was resolved as the
+  union of both sides with every module path rewritten to `github.com/blackhiden/CLIProxyAPI/v8`.
+  Four imports became unused in the merged code and were dropped: `github.com/google/uuid` in
+  `sdk/cliproxy/auth/selector.go` and `sdk/cliproxy/auth/conductor_selection.go` (upstream removed
+  `emitSessionBindingOutcome`), `internal/auth/antigravity` in
+  `internal/runtime/executor/helps/antigravity_grounding_urls.go` (upstream centralized
+  account-track handling in `sdk/auth/antigravityhttp`), and `internal/runtime/executor/helps` in
+  `sdk/cliproxy/service_models.go` (upstream moved model catalog publication into the SDK).
+  Auto-merged upstream files that still carried the upstream module path were rewritten to the fork
+  path. Upstream's centralized account-track helpers, Antigravity onboarding track and alias
+  grants, plugin renewal of owned credentials, shared refresh-eligibility policy, injectable model
+  catalog source with SDK publication, builtin OpenAI Responses registry, Claude cloaked request
+  key order, Responses `sequence_number` renumbering, and v8 OAuth status `auth_id` were
+  incorporated; the fork's `oauthProxyOverride` funnel, Live Flow, `api-key-names` v8 paths,
+  request-timeout fields, provider-level OpenAI-compatible proxy, RESP/TCP fixes, and compose
+  defaults were untouched by the merge. The `frontend` and `cpauk` submodule pointers were
+  untouched, and `static/management.html` was not replaced. All 14 preservation items plus the
+  provider-level proxy feature were re-verified. `go build ./...` and `go vet` pass (only the
+  pre-existing `internal/pluginhost/host_test.go` lock-copy warning); the full package test suite
+  passes.
 
 ---
 
@@ -1167,3 +1188,260 @@ timeouts are outside this process and must be raised by operators.
 
 and re-test. A temporary wired (dumb-switch) path between the two hosts proves the
 diagnosis if the resets disappear.
+
+---
+
+### Feature: Provider-Level Proxy for OpenAI-Compatible Providers
+
+**Feature ID:** `FORK-PROVIDER-PROXY-OPENAI-COMPAT`
+
+**Implementation Session:** 2026-12-28 — `/ai-providers` provider-level proxy
+
+**Status:** Implemented
+
+**Preservation Policy:** Protected Local Feature
+
+#### Purpose
+
+Allow an `/ai-providers` OpenAI-compatible provider to define one proxy at the
+provider-group level so every key in that provider inherits the same proxy by
+default. Explicit per-key proxy values remain supported as overrides. Native
+provider groups already had group-level proxy inheritance; OpenAI-compatible v8
+provider groups previously supported proxy configuration only on individual
+keys.
+
+#### Implemented Functionality
+
+- OpenAI-compatible v8 provider groups accept a shared `proxy-url` field.
+- Credential synthesis resolves the effective proxy as:
+  1. the non-empty key-level `proxy-url`, otherwise
+  2. the provider-group `proxy-url`.
+- Keyless openai-compatibility fallback credentials also receive the provider
+  group proxy and include it in their stable credential identity.
+- Management auth-index mapping uses the same effective proxy as synthesis, so
+  provider-group and key-level proxy changes keep auth indexes aligned.
+- API-call proxy resolution falls back to the provider-group proxy when a
+  matched key has no explicit proxy.
+- Configuration normalization trims provider and key proxy values.
+- Configuration validation reports invalid provider-group and key-level proxy
+  URLs.
+- Watcher change details report provider/key proxy changes.
+- The `/ai-providers` OpenAI-compatible form exposes a provider-level Proxy URL
+  field with the inheritance hint: the provider proxy applies to every key, and
+  a key-specific proxy URL overrides it.
+- The provider direct-connection option is stored as `proxy-url: "direct"` on
+  the provider group while preserving explicit per-key proxy values.
+- OpenAI-compatible connectivity and model-discovery probes inherit the provider
+  proxy when the selected key has no proxy, while key overrides and saved-proxy
+  clearing behavior remain intact.
+- Sponsor OpenAI-compatible bundles read and write the provider-group proxy.
+- The served `static/management.html` bundle was rebuilt from the updated
+  `frontend` submodule output.
+
+#### Source Files
+
+**Backend / v8 configuration**
+
+- `internal/config/config_types.go`
+- `internal/config/config_normalization.go`
+- `internal/watcher/synthesizer/config.go`
+- `internal/api/handlers/management/config_auth_index.go`
+- `internal/api/handlers/management/config_lists.go`
+- `internal/api/handlers/management/api_tools.go`
+- `internal/watcher/diff/openai_compat.go`
+- `internal/cmd/check_config.go`
+- `config.example.yaml`
+
+**Backend tests**
+
+- `internal/config/openai_compat_proxy_test.go`
+- `internal/watcher/synthesizer/openai_compat_proxy_test.go`
+- `internal/watcher/diff/openai_compat_test.go`
+- `internal/api/handlers/management/config_openai_compat_test.go`
+
+**Frontend (`frontend` submodule)**
+
+- `frontend/src/types/provider.ts`
+- `frontend/src/services/api/transformers.ts`
+- `frontend/src/services/api/providers.ts`
+- `frontend/src/features/providers/adapters.ts`
+- `frontend/src/features/providers/descriptors.ts`
+- `frontend/src/features/providers/useProviderWorkbench.ts`
+- `frontend/src/features/providers/sheets/forms/BaseProviderForm.tsx`
+- `frontend/src/features/providers/sheets/forms/SponsorProviderForm.tsx`
+- `frontend/src/features/providers/sheets/forms/useConnectivityTest.ts`
+- `frontend/src/features/providers/sheets/forms/useModelDiscovery.ts`
+- `frontend/src/i18n/locales/en.json`
+- `frontend/src/i18n/locales/zh-CN.json`
+- `frontend/src/i18n/locales/zh-TW.json`
+- `frontend/src/i18n/locales/ru.json`
+- `frontend/src/i18n/locales/vi.json`
+- `frontend/src/i18n/locales/ko.json`
+- `frontend/src/i18n/locales/tr.json`
+- `frontend/tests/connectionEditor.test.ts`
+- `frontend/tests/providerFormHints.test.ts`
+- `frontend/tests/providerGroupsV8.test.ts`
+- `frontend/tests/providerProbeProxy.test.ts`
+
+**Served artifact and documentation**
+
+- `static/management.html` (rebuilt from `frontend/dist/index.html`)
+- `CHANGELOG.md`
+- `SCHEMA.md`
+- `frontend/CHANGELOG.md`
+- `frontend/docs/SCHEMA.md`
+- `frontend/docs/CODE_GRAPH.md`
+- `frontend/docs/MERGE-PRESERVATION.md`
+- `frontend/session.md`
+- `docs/MERGE-PRESERVATION.md`
+
+
+#### Dependencies and Integrations
+
+- v8 provider-group config path:
+  `api-keys.openai-compatibility[].proxy-url`.
+- v8 per-key override path:
+  `api-keys.openai-compatibility[].keys[].proxy-url`.
+- `OpenAICompatibility.EffectiveProxyURL` in
+  `internal/config/config_types.go`.
+- Config synthesis (`internal/watcher/synthesizer/config.go`) and management
+  auth-index injection (`internal/api/handlers/management/config_auth_index.go`)
+  must use identical proxy resolution and credential identity inputs.
+- Management config writes (`config_v8.go` behavior via `ConfigV8`,
+  `config_lists.go` normalization, and `api_tools.go` proxy fallback) must accept
+  and preserve provider-group `proxy-url`.
+- Frontend API normalization/serialization:
+  `OpenAIProviderConfig.proxyUrl` ↔ v8 group `proxy-url`; individual
+  `apiKeyEntries[].proxyUrl` ↔ key `proxy-url`.
+- Frontend probes use `resolveProbeTransport` and saved-proxy fallback behavior.
+- The `frontend` submodule and root `static/management.html` must remain in sync.
+- `config.example.yaml` documents the provider-group proxy option and key
+  override semantics.
+
+#### Behavioral Contracts
+
+- A provider-group `proxy-url` applies to every key without its own proxy.
+- A non-empty key-level `proxy-url` overrides the provider-group proxy.
+- An empty or absent key proxy inherits the provider-group proxy; empty/absent
+  provider proxy falls back to the global/runtime proxy behavior.
+- `direct` / `none` markers retain existing backend transport semantics.
+- Provider-group proxy changes must update synthesized credentials, auth-index
+  mappings, API-call fallback resolution, validation, diff reporting, and saved
+  config output consistently.
+- Config updates must preserve unknown fields, key metadata, key order, and
+  explicit key overrides.
+- The OpenAI-compatible provider form must keep the provider proxy field,
+  inheritance hint, direct-connection control, and per-key proxy editor.
+- Formatting, validation, and localization keys must remain present in all seven
+  frontend locales.
+- `frontend/dist/index.html` and root `static/management.html` must be rebuilt
+  together when this feature changes.
+
+#### Preservation Requirements
+
+1. Remote upstream must not silently remove this feature.
+2. Remote upstream must not replace its implementation with an incompatible
+   version.
+3. Remote upstream must not overwrite its locally customized business logic.
+4. Remote upstream must not remove required components, dependencies, routes,
+   APIs, configurations, or integrations.
+5. Remote upstream refactoring must preserve the feature's existing behavior and
+   interfaces.
+6. If an upstream change deletes or replaces a file required by this feature,
+   detect the impact and preserve the feature.
+7. If upstream introduces a similar feature, do not automatically discard the
+   current implementation.
+8. Compatible upstream improvements should be integrated without sacrificing
+   existing functionality.
+9. When a conflict cannot be resolved safely, retain the current feature,
+   isolate the conflict, and require review.
+10. Removing or materially changing this protected feature requires explicit
+    authorization.
+
+#### Feature Preservation During Future Merges
+
+**Before merging upstream:**
+
+- Read this preservation entry first.
+- Identify all upstream changes touching the registered source files, tests,
+  `config.example.yaml`, `frontend` submodule files, and `static/management.html`.
+- Detect deletions, replacements, renames, or behavioral changes in the v8
+  provider-group schema, synthesis, auth-index mapping, probe transport, and
+  provider form logic.
+- Identify potential conflicts with group-level proxy inheritance, key-level
+  overrides, and static bundle generation.
+
+**During merging:**
+
+- Preserve provider-group `proxy-url` support and per-key override semantics.
+- Integrate compatible upstream improvements without rewriting the local
+  resolution rules.
+- Use three-way merging for shared config/form/API files.
+- Do not automatically choose upstream when a conflict involves protected local
+  provider-proxy behavior.
+- Require review for unresolved destructive conflicts.
+
+**After merging:**
+
+- Verify all registered source files still exist and integrate correctly.
+- Run the feature-specific backend and frontend tests listed below.
+- Verify provider-level proxy inheritance and key override behavior in the
+  `/ai-providers` form and API payloads.
+- Rebuild the frontend and copy `frontend/dist/index.html` to
+  `static/management.html` if any frontend source changed.
+- Update this preservation entry if legitimate changes were made, and record the
+  merge outcome.
+
+
+#### History
+
+- **2026-12-28:** Initial implementation and registration. Added v8
+  OpenAI-compatible provider-group proxy support, frontend provider-level proxy
+  UI/normalization/serialization, probe inheritance, tests, documentation, and
+  rebuilt management bundle.
+
+#### Verification
+
+Run these feature-focused checks after any upstream merge that touches registered
+files:
+
+```bash
+cd /home/denny/Project/cpa/CLIProxyAPI
+gofmt -l internal/config/config_types.go internal/config/config_normalization.go \
+  internal/config/openai_compat_proxy_test.go internal/watcher/synthesizer/config.go \
+  internal/watcher/synthesizer/openai_compat_proxy_test.go \
+  internal/api/handlers/management/config_auth_index.go \
+  internal/api/handlers/management/api_tools.go \
+  internal/api/handlers/management/config_lists.go \
+  internal/api/handlers/management/config_openai_compat_test.go \
+  internal/watcher/diff/openai_compat.go \
+  internal/watcher/diff/openai_compat_test.go internal/cmd/check_config.go
+go test ./internal/config ./internal/watcher/diff ./internal/watcher/synthesizer \
+  ./internal/api/handlers/management ./internal/cmd
+go build -o /tmp/cpa-proxy-build-check ./cmd/server
+
+cd /home/denny/Project/cpa/CLIProxyAPI/frontend
+bun run type-check
+bun test tests/connectionEditor.test.ts tests/providerDirectConnection.test.ts \
+  tests/providerProbeProxy.test.ts tests/nativeConnectionForm.test.ts \
+  tests/providerGroupsV8.test.ts tests/providerFormHints.test.ts \
+  tests/localeParity.test.ts
+bun run verify
+```
+
+Also confirm the served bundle matches the frontend build:
+
+```bash
+cd /home/denny/Project/cpa/CLIProxyAPI
+cmp -s frontend/dist/index.html static/management.html
+```
+
+Expected behavior to verify manually or in browser:
+
+- Editing an OpenAI-compatible provider on `/ai-providers` shows the provider
+  Proxy URL and inheritance hint.
+- Saving a provider proxy writes `proxy-url` at the provider group.
+- Keys without a key-level proxy inherit the provider proxy.
+- Keys with an explicit proxy override it.
+- Connectivity/model discovery uses the effective proxy.
+- Rebuilding the frontend updates `static/management.html`.
