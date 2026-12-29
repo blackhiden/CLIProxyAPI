@@ -1244,8 +1244,8 @@ keys.
   URLs.
 - Watcher change details report provider/key proxy changes.
 - The `/ai-providers` OpenAI-compatible form exposes a provider-level Proxy URL
-  field with the inheritance hint: the provider proxy applies to every key, and
-  a key-specific proxy URL overrides it.
+  field with a compact inheritance badge and tooltip: the provider proxy applies
+  to every key, and a key-specific proxy URL overrides it.
 - The provider direct-connection option is stored as `proxy-url: "direct"` on
   the provider group while preserving explicit per-key proxy values.
 - OpenAI-compatible connectivity and model-discovery probes inherit the provider
@@ -1348,7 +1348,7 @@ keys.
 - Config updates must preserve unknown fields, key metadata, key order, and
   explicit key overrides.
 - The OpenAI-compatible provider form must keep the provider proxy field,
-  inheritance hint, direct-connection control, and per-key proxy editor.
+  inheritance badge/tooltip, direct-connection control, and per-key proxy editor.
 - Formatting, validation, and localization keys must remain present in all seven
   frontend locales.
 - `frontend/dist/index.html` and root `static/management.html` must be rebuilt
@@ -1456,7 +1456,7 @@ cmp -s frontend/dist/index.html static/management.html
 Expected behavior to verify manually or in browser:
 
 - Editing an OpenAI-compatible provider on `/ai-providers` shows the provider
-  Proxy URL and inheritance hint.
+  Proxy URL and inheritance badge/tooltip.
 - Saving a provider proxy writes `proxy-url` at the provider group.
 - Keys without a key-level proxy inherit the provider proxy.
 - Keys with an explicit proxy override it.

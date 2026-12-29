@@ -14,7 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   while an explicit key-level `proxy-url` continues to override the provider
   default. Credential synthesis, auth-index mapping, configuration validation,
   change details, and config examples include the group default. The
-  `/ai-providers` frontend exposes the provider proxy with its inheritance hint,
+  `/ai-providers` frontend exposes the provider proxy with a compact inheritance
+  badge and tooltip,
   preserves the setting across provider/key edits, and uses the effective proxy
   for connectivity and model-discovery probes.
 
