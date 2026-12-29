@@ -20,6 +20,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Merged `upstream/main` at `d7cf8b619` into `dev`: 6 commits, 66 files changed
+  (+10,367 / -330) after the previous sync point `3fd0027da`. The 2 conflicted files
+  (`internal/auth/codex/token.go`, `sdk/auth/credential_patch.go`) were import blocks resolved
+  as the union of both sides with every module path rewritten to
+  `github.com/blackhiden/CLIProxyAPI/v8`. Auto-merged upstream files that still carried the
+  upstream module path were rewritten to the fork path (12 files). Upstream's credential
+  `last_refresh` preservation and metadata exposure, Codex inline `input_audio` → `audio_url`
+  normalization, Vertex wrapped AI Studio thought-signature sanitization, Antigravity
+  systemInstruction HTML preservation, pool cooldown reset-field alignment, and multilingual
+  README Crab AI sponsorship were incorporated while the fork's OAuth proxy override, Live
+  Flow, `api-key-names`, request-timeout, provider-level proxy, RESP/TCP fixes, and compose
+  defaults stayed intact.
 - Merged `upstream/main` at `3fd0027da` into `dev`: 22 commits, 126 files changed
   (+9,872 / -1,898) after the previous sync point `41c5a7007` (`v8.1.38`). The 29 conflicted files
   were import blocks; each was resolved as the union of both sides with every module path

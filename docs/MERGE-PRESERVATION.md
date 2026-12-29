@@ -966,6 +966,23 @@ the merge.
   pre-existing `internal/pluginhost/host_test.go` lock-copy warning); the full package test suite
   passes.
 
+- **2026-12-29** — Recorded the upstream `d7cf8b619` sync (6 commits, 66 files changed,
+  +10,367 / -330 after the previous sync point `3fd0027da`). The 2 conflicts were import blocks in
+  `internal/auth/codex/token.go` and `sdk/auth/credential_patch.go`; each was resolved as the
+  union of both sides with every module path rewritten to `github.com/blackhiden/CLIProxyAPI/v8`
+  (upstream's newly used imports `baseauth` `internal/auth` and `codexauth`
+  `internal/auth/codex` were kept). Auto-merged upstream files that still carried the upstream
+  module path were rewritten to the fork path (12 files, including 10 upstream regression tests).
+  Upstream's credential `last_refresh` preservation and metadata exposure, Codex inline
+  `input_audio` → `audio_url` normalization for OpenAI API hosts, Vertex wrapped AI Studio
+  thought-signature sanitization, Antigravity systemInstruction HTML preservation, pool cooldown
+  reset-field alignment, and multilingual README Crab AI sponsorship were incorporated; the
+  fork's `oauthProxyOverride` funnel, Live Flow, `api-key-names` v8 paths, request-timeout
+  fields, provider-level OpenAI-compatible proxy, RESP/TCP fixes, and compose defaults were
+  untouched by the merge. The `frontend` and `cpauk` submodule pointers were untouched, and
+  `static/management.html` was not replaced. All 14 preservation items plus the provider-level
+  proxy feature were re-verified; `go build ./...` and the affected package tests pass.
+
 ---
 
 ## 7. Troubleshooting: cpa-usage-keeper reports `connection reset by peer`
