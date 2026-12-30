@@ -14,12 +14,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   while an explicit key-level `proxy-url` continues to override the provider
   default. Credential synthesis, auth-index mapping, configuration validation,
   change details, and config examples include the group default. The
-  `/ai-providers` frontend exposes the provider proxy with its inheritance hint,
+  `/ai-providers` frontend exposes the provider proxy with a compact inheritance
+  badge and tooltip,
   preserves the setting across provider/key edits, and uses the effective proxy
   for connectivity and model-discovery probes.
 
 ### Fixed
 
+- Merged `upstream/main` at `ca3da71e2` (`v8.1.41`) into `dev`: 11 commits, 41 files changed
+  (+5,737 / -298) after the previous sync point `d7cf8b619`. The 2 conflicted files
+  (`internal/runtime/executor/claude_cloaked_cache_repro_test.go`,
+  `internal/runtime/executor/claude_executor_thread_beta_policy_test.go`) were import blocks
+  resolved as the union of both sides with every module path rewritten to
+  `github.com/blackhiden/CLIProxyAPI/v8`; upstream's newly used imports
+  (`internal/runtime/executor/helps`, `internal/clienterror`, `internal/interfaces`,
+  `sdk/api/handlers/claude`, `ojson`, `gin`) were kept. Auto-merged upstream files that still
+  carried the upstream module path (5 new regression tests) were rewritten to the fork path.
+  Upstream's Claude trailing-prompt preservation in shared `currentDate` text blocks, unknown
+  thread `previous_message_id` handling, stream chunk history skip handling, paired terminal
+  error preservation after post-error cancel, Codex compaction-summary fallback stop, Codex
+  `codex_vscode` SIWC bypass, Gemini interactions `function_call.id` pairing, and Claude billing
+  header/continuity alignment were incorporated while the fork's OAuth proxy override, Live
+  Flow, `api-key-names`, request-timeout, provider-level proxy, RESP/TCP fixes, and compose
+  defaults stayed intact.
 - Merged `upstream/main` at `d7cf8b619` into `dev`: 6 commits, 66 files changed
   (+10,367 / -330) after the previous sync point `3fd0027da`. The 2 conflicted files
   (`internal/auth/codex/token.go`, `sdk/auth/credential_patch.go`) were import blocks resolved

@@ -966,6 +966,25 @@ the merge.
   pre-existing `internal/pluginhost/host_test.go` lock-copy warning); the full package test suite
   passes.
 
+- **2026-12-30** — Recorded the upstream `ca3da71e2` (`v8.1.41`) sync (11 commits, 41 files
+  changed, +5,737 / -298 after the previous sync point `d7cf8b619`). The 2 conflicts were import
+  blocks in `internal/runtime/executor/claude_cloaked_cache_repro_test.go` and
+  `internal/runtime/executor/claude_executor_thread_beta_policy_test.go`; each was resolved as the
+  union of both sides with every module path rewritten to `github.com/blackhiden/CLIProxyAPI/v8`
+  (upstream's newly used imports `internal/runtime/executor/helps`, `internal/clienterror`,
+  `internal/interfaces`, `sdk/api/handlers/claude`, `ojson`, `gin` were kept). Auto-merged
+  upstream files that still carried the upstream module path were rewritten to the fork path
+  (5 new regression tests). Upstream's Claude trailing-prompt preservation in shared
+  `currentDate` text blocks, unknown thread `previous_message_id` handling, stream chunk history
+  skip handling, paired terminal error preservation after post-error cancel, Codex
+  compaction-summary fallback stop, Codex `codex_vscode` SIWC bypass, Gemini interactions
+  `function_call.id` pairing, and Claude billing header/continuity alignment were incorporated;
+  the fork's `oauthProxyOverride` funnel, Live Flow, `api-key-names` v8 paths, request-timeout
+  fields, provider-level OpenAI-compatible proxy, RESP/TCP fixes, and compose defaults were
+  untouched by the merge. The `frontend` and `cpauk` submodule pointers were untouched, and
+  `static/management.html` was not replaced. All 14 preservation items plus the provider-level
+  proxy feature were re-verified; `go build ./...` and the affected package tests pass.
+
 - **2026-12-29** — Recorded the upstream `d7cf8b619` sync (6 commits, 66 files changed,
   +10,367 / -330 after the previous sync point `3fd0027da`). The 2 conflicts were import blocks in
   `internal/auth/codex/token.go` and `sdk/auth/credential_patch.go`; each was resolved as the
@@ -1244,8 +1263,8 @@ keys.
   URLs.
 - Watcher change details report provider/key proxy changes.
 - The `/ai-providers` OpenAI-compatible form exposes a provider-level Proxy URL
-  field with the inheritance hint: the provider proxy applies to every key, and
-  a key-specific proxy URL overrides it.
+  field with a compact inheritance badge and tooltip: the provider proxy applies
+  to every key, and a key-specific proxy URL overrides it.
 - The provider direct-connection option is stored as `proxy-url: "direct"` on
   the provider group while preserving explicit per-key proxy values.
 - OpenAI-compatible connectivity and model-discovery probes inherit the provider
@@ -1348,7 +1367,7 @@ keys.
 - Config updates must preserve unknown fields, key metadata, key order, and
   explicit key overrides.
 - The OpenAI-compatible provider form must keep the provider proxy field,
-  inheritance hint, direct-connection control, and per-key proxy editor.
+  inheritance badge/tooltip, direct-connection control, and per-key proxy editor.
 - Formatting, validation, and localization keys must remain present in all seven
   frontend locales.
 - `frontend/dist/index.html` and root `static/management.html` must be rebuilt
@@ -1456,7 +1475,7 @@ cmp -s frontend/dist/index.html static/management.html
 Expected behavior to verify manually or in browser:
 
 - Editing an OpenAI-compatible provider on `/ai-providers` shows the provider
-  Proxy URL and inheritance hint.
+  Proxy URL and inheritance badge/tooltip.
 - Saving a provider proxy writes `proxy-url` at the provider group.
 - Keys without a key-level proxy inherit the provider proxy.
 - Keys with an explicit proxy override it.
