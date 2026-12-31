@@ -1002,6 +1002,27 @@ the merge.
   `static/management.html` was not replaced. All 14 preservation items plus the provider-level
   proxy feature were re-verified; `go build ./...` and the affected package tests pass.
 
+- **2026-12-31** — Recorded the upstream `c4aacbfdb` (`v8.1.43`) sync (7 commits, 54 files
+  changed, +9,509 / -815 after the previous sync point `ca3da71e2` (`v8.1.41`)). The 9 conflicts
+  were eight import blocks (`internal/api/handlers/management/auth_files_plugin_oauth_test.go`,
+  `auth_files_targeted_oauth_test.go`, `auth_files_v8.go`, `model_definitions.go`, `plugins.go`,
+  `internal/api/server_options.go`, `internal/runtime/executor/helps/claude_diagnostics_test.go`,
+  `sdk/auth/browser_login_test.go`) plus the `Handler` struct field list in
+  `internal/api/handlers/management/handler.go`; each import block kept the union of both sides
+  with every module path rewritten to `github.com/blackhiden/CLIProxyAPI/v8`, and the struct kept
+  the union of both field sets (upstream's `pluginModelRefreshHook` and
+  `enabledPluginsModelRefreshHook` plus the fork's `statusMu`, `startedAt`, and `watcherState`).
+  Auto-merged upstream files that still carried the upstream module path were rewritten to the
+  fork path (11 new files). Upstream's shared OAuth reauthorization logic in the SDK, plugin
+  model registration refresh API/SDK, Antigravity Hub fallback and changelist map 2.43.1, Gemini
+  responses compaction trigger, Claude headerless continuity lineage isolation, and VMcard
+  sponsorship READMEs were incorporated; the fork's `oauthProxyOverride` funnel, Live Flow,
+  `api-key-names` v8 paths, request-timeout fields, provider-level OpenAI-compatible proxy,
+  RESP/TCP fixes, and compose defaults were untouched by the merge. The `frontend` and `cpauk`
+  submodule pointers were untouched, and `static/management.html` was not replaced. All 14
+  preservation items plus the provider-level proxy feature were re-verified; `go build ./...`
+  and the affected package tests pass.
+
 ---
 
 ## 7. Troubleshooting: cpa-usage-keeper reports `connection reset by peer`

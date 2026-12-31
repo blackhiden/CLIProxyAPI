@@ -21,6 +21,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Merged `upstream/main` at `c4aacbfdb` (`v8.1.43`) into `dev`: 7 commits, 54 files changed
+  (+9,509 / -815) after the previous sync point `ca3da71e2` (`v8.1.41`). The 9 conflicted files
+  were eight import blocks plus the `Handler` struct field list in
+  `internal/api/handlers/management/handler.go`; each import block kept the union of both sides
+  with every module path rewritten to `github.com/blackhiden/CLIProxyAPI/v8`, and the struct kept
+  the union of both field sets (upstream's `pluginModelRefreshHook` and
+  `enabledPluginsModelRefreshHook` plus the fork's `statusMu`, `startedAt`, and `watcherState`).
+  Auto-merged upstream files that still carried the upstream module path (11 new files) were
+  rewritten to the fork path. Upstream's shared OAuth reauthorization logic in the SDK, plugin
+  model registration refresh API/SDK, Antigravity Hub fallback and changelist map 2.43.1, Gemini
+  responses compaction trigger, Claude headerless continuity lineage isolation, and VMcard
+  sponsorship READMEs were incorporated while the fork's OAuth proxy override, Live Flow,
+  `api-key-names`, request-timeout, provider-level proxy, RESP/TCP fixes, and compose defaults
+  stayed intact.
 - Merged `upstream/main` at `ca3da71e2` (`v8.1.41`) into `dev`: 11 commits, 41 files changed
   (+5,737 / -298) after the previous sync point `d7cf8b619`. The 2 conflicted files
   (`internal/runtime/executor/claude_cloaked_cache_repro_test.go`,
