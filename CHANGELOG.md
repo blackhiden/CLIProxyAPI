@@ -21,6 +21,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Docker build failed without the frontend submodule**: the `react-builder` stage copied
+  `frontend/package.json` and `frontend/bun.lock` unconditionally, so `docker build` failed with
+  `"/frontend/package.json": not found` when the `frontend` git submodule was not initialized
+  (fresh clone without `--recurse-submodules`, git worktree, or source archive). The stage now
+  copies `frontend/` and falls back to the checked-in `static/management.html` when
+  `frontend/package.json` is absent; `docker-build.sh` initializes submodules when
+  `frontend/package.json` is missing.
 - Merged `upstream/main` at `c4aacbfdb` (`v8.1.43`) into `dev`: 7 commits, 54 files changed
   (+9,509 / -815) after the previous sync point `ca3da71e2` (`v8.1.41`). The 9 conflicted files
   were eight import blocks plus the `Handler` struct field list in

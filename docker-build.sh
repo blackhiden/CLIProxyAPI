@@ -13,6 +13,11 @@ if [[ "${1:-}" != "" ]]; then
   exit 1
 fi
 
+if [ ! -f ./frontend/package.json ]; then
+  echo "Initializing git submodules..."
+  git submodule update --init --recursive
+fi
+
 # --- Step 1: Choose Environment ---
 # --- Step 2: Execute based on choice ---
 APP_VERSION="$(git describe --tags --abbrev=0 2>/dev/null || echo "v0.0.0")"

@@ -4,11 +4,19 @@ WORKDIR /app
 ARG CPAM_VERSION=v0.0.0
 ARG CPAM_COMMIT=unknown
 ARG BUILD_DATE=2025-09-09
-COPY frontend/package.json frontend/bun.lock ./
-RUN --mount=type=cache,target=/root/.bun/install/cache bun install --frozen-lockfile
-COPY frontend/. .
-RUN VERSION="${CPAM_VERSION}" bun run build && \ 
- cp dist/index.html /app/management.html
+COPY frontend/ /frontend/
+COPY static/management.html /app/management.html
+RUN --mount=type=cache,target=/root/.bun/install/cache \
+    set -eux; \
+    if [ -f /frontend/package.json ]; then \
+        cp /frontend/package.json /frontend/bun.lock ./; \
+        bun install --frozen-lockfile; \
+        cp -a /frontend/. .; \
+        VERSION="${CPAM_VERSION}" bun run build; \
+        cp dist/index.html /app/management.html; \
+    else \
+        echo "frontend submodule not initialized; using checked-in static/management.html"; \
+    fi
 
 # Build CPA
 FROM --platform=$BUILDPLATFORM golang:trixie AS go-builder
