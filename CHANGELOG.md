@@ -21,6 +21,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Merged `upstream/main` at `96d7d7bb7` (`v8.2.0`) into `dev`: 9 commits, 101 files changed
+  (+13,372 / -2,020) after the previous sync point `c4aacbfdb` (`v8.1.43`). The 8 conflicted files
+  were `.env.cluster.example` (fork Home URL plus upstream's v8 certificate path),
+  `docs/management-api-v8.md` (fork API-key-name documentation plus upstream's v0 quota-removal
+  note and a new "Fork-kept legacy routes" section), `internal/api/server_management.go`, and five
+  import blocks (`internal/api/server_management_v8_test.go`,
+  `internal/runtime/executor/gemini_executor_compaction_test.go`,
+  `internal/runtime/executor/kimi_executor.go`, `internal/runtime/executor/meta_executor_execute.go`,
+  `sdk/cliproxy/plugin_model_refresh_test.go`) resolved as the union of both sides with the fork
+  module path `github.com/blackhiden/CLIProxyAPI/v8`. Upstream retired the built-in
+  `/v0/management` surface; the fork resolved that as a hybrid: the retirement and its
+  `retiredManagementRoutes` reservation stay, and the fork re-registers the legacy endpoints that
+  cpauk/cpa-usage-keeper and the fork-only status panels still call (`config`, `debug`,
+  `usage-queue`, `auth-api-keys`, the provider key lists, `auth-files`, `auth-files/status`,
+  `request-log-by-id/:id`, `api-call`, `status`, `quota-status`). Auto-merged upstream files that
+  still carried the upstream module path (4 new tests) were rewritten to the fork path. Upstream's
+  compaction-summary validation, Claude continuity predecessor fixes, Antigravity transient-404
+  retry, plugin static model-priority re-arbitration, and Codex client version update were
+  incorporated while the fork's OAuth proxy override, Live Flow, `api-key-names`,
+  request-timeout, provider-level proxy, RESP/TCP fixes, and compose defaults stayed intact.
 - **Docker build failed without the frontend submodule**: the `react-builder` stage copied
   `frontend/package.json` and `frontend/bun.lock` unconditionally, so `docker build` failed with
   `"/frontend/package.json": not found` when the `frontend` git submodule was not initialized

@@ -38,6 +38,7 @@
 | 12 | **Client API-key names (`access.api-key-names`) persistence across v8 configuration** | `internal/config/config_v8.go`, `internal/config/api_key_names_test.go` | Go source + test | upstream merge drops `{"api-key-names", "access.api-key-names"}` from `buildV8Paths()` or drops `pruneV8APIKeyNames`; config validation rejects access section with `field access not found in type config.legacyConfig` |
 | 13 | **Per-model credential verification in the auth-files models modal** | `frontend/src/features/authFiles/{AuthFilesPage.tsx,components/AuthFileModelsModal.tsx,components/AuthFileModelsModal.module.scss,hooks/useAuthFilesModels.ts}`, `frontend/src/services/api/authFiles.ts`, `frontend/src/i18n/locales/{en,zh-CN,zh-TW,ru,vi,ko,tr}.json`, `frontend/tests/managementV8Api.test.ts`, `static/management.html` | Frontend submodule + generated artifact | frontend pointer overwritten, modal/client changes lost in submodule merge, or stale `static/management.html` deployed |
 | 14 | **Configurable request timeout (soft long-request budget)** | `internal/config/sdk_config.go`, `internal/config/config_v8.go`, `internal/watcher/diff/config_diff.go`, `sdk/api/handlers/{handlers.go,handlers_execution.go,stream_forwarder.go}`, `frontend/src/features/config/*`, `frontend/src/hooks/useVisualConfig.ts`, `frontend/src/i18n/locales/*.json`, `config.example.yaml`, `static/management.html` | Go source + Submodule content + Generated artifact + Config | upstream merge drops the `buildV8Paths()` entries, reverts handler helpers to ignore the budget, removes the UI fields, or replaces `config.example.yaml` with a version lacking the documented keys |
+| 15 | **Fork-kept legacy `/v0/management` routes (hybrid surface after upstream retirement)** | `internal/api/server_management.go`, `internal/api/server_keeper_contract_test.go`, `internal/api/server_management_v8_plugin_routes_test.go`, `internal/api/server_management_identity_test.go`, `internal/api/server_test.go`, `docs/management-api-v8.md` | Go source + tests + docs | upstream merge restores the plugin-only v0 route table or drops the fork block that re-registers the keeper/status endpoints, so cpauk/cpa-usage-keeper and the fork status panels get 404 |
 
 ---
 
@@ -1023,6 +1024,32 @@ the merge.
   preservation items plus the provider-level proxy feature were re-verified; `go build ./...`
   and the affected package tests pass.
 
+- **2027-01-01** — Recorded the upstream `96d7d7bb7` (`v8.2.0`) sync (9 commits, 101 files
+  changed, +13,372 / -2,020 after the previous sync point `c4aacbfdb` (`v8.1.43`)). The 8
+  conflicts were `.env.cluster.example` (fork Home URL plus upstream's `/v8/management`
+  certificate path), `docs/management-api-v8.md` (fork API-key-name documentation plus upstream's
+  v0 quota-removal note, with a new "Fork-kept legacy routes" section), `internal/api/server_management.go`,
+  and five import blocks (`internal/api/server_management_v8_test.go`,
+  `internal/runtime/executor/gemini_executor_compaction_test.go`,
+  `internal/runtime/executor/kimi_executor.go`, `internal/runtime/executor/meta_executor_execute.go`,
+  `sdk/cliproxy/plugin_model_refresh_test.go`) resolved as the union of both sides with every
+  module path rewritten to `github.com/blackhiden/CLIProxyAPI/v8`. Upstream `ac8a167c0` retired
+  the built-in `/v0/management` surface; the fork resolved that as a hybrid: the upstream
+  retirement plus its `retiredManagementRoutes` / `reservedManagementRouteKeys` reservation stay,
+  and `registerManagementRoutes` re-registers the fork-kept legacy routes (item 15 / §3.15) that
+  cpauk/cpa-usage-keeper and the fork status panels still call. Upstream's tests that assert those
+  kept routes must 404 were adjusted (`server_management_identity_test.go`,
+  `server_management_v8_plugin_routes_test.go`, `server_test.go`, `server_keeper_contract_test.go`
+  unchanged). Auto-merged upstream files that still carried the upstream module path (4 new test
+  files) were rewritten to the fork path. Upstream's compaction-summary validation, Claude
+  continuity predecessor fixes, Antigravity transient-404 micro-retry, plugin static model-priority
+  re-arbitration, and Codex client version 0.180.0 were incorporated; the fork's
+  `oauthProxyOverride` funnel, Live Flow, `api-key-names` v8 paths, request-timeout fields,
+  provider-level OpenAI-compatible proxy, RESP/TCP fixes, and compose defaults were untouched by
+  the merge. The `frontend` and `cpauk` submodule pointers were untouched, and
+  `static/management.html` was not replaced. All 15 preservation items plus the provider-level
+  proxy feature were re-verified; `go build ./...` and the package tests pass.
+
 ---
 
 ## 7. Troubleshooting: cpa-usage-keeper reports `connection reset by peer`
@@ -1501,4 +1528,71 @@ Expected behavior to verify manually or in browser:
 - Keys without a key-level proxy inherit the provider proxy.
 - Keys with an explicit proxy override it.
 - Connectivity/model discovery uses the effective proxy.
+
+---
+
+### 3.15 Fork-kept legacy `/v0/management` routes (item 15) — HYBRID SURFACE
+
+**Origin:** upstream `ac8a167c0` (`v8.2.0`) retired every built-in
+`/v0/management` route; only plugin routes remained and retired paths return
+`404`. The fork resolves that conflict with a **hybrid** surface: the upstream
+retirement and its `retiredManagementRoutes` reservation stay in place, and
+`registerManagementRoutes` additionally registers the small set of legacy
+endpoints that cpauk/cpa-usage-keeper and the fork-only status panels still
+call.
+
+**Kept legacy routes (all behind the same management key middleware):**
+
+| Method | Path |
+| --- | --- |
+| GET | `/v0/management/config` |
+| GET, PUT, PATCH | `/v0/management/debug` |
+| GET | `/v0/management/usage-queue` |
+| GET | `/v0/management/auth-api-keys` |
+| GET | `/v0/management/api-keys` |
+| GET | `/v0/management/vertex-api-key` |
+| GET | `/v0/management/gemini-api-key` |
+| GET | `/v0/management/codex-api-key` |
+| GET | `/v0/management/claude-api-key` |
+| GET | `/v0/management/openai-compatibility` |
+| GET | `/v0/management/interactions-api-key` |
+| GET | `/v0/management/xai-api-key` |
+| GET | `/v0/management/auth-files` |
+| PATCH | `/v0/management/auth-files/status` |
+| GET | `/v0/management/request-log-by-id/:id` |
+| POST | `/v0/management/api-call` |
+| GET | `/v0/management/status` (fork-only) |
+| GET | `/v0/management/quota-status` (fork-only) |
+
+Every other retired built-in `/v0/management` route returns `404` and stays
+reserved for plugin conflict avoidance through `retiredManagementRoutes`.
+
+**Files to preserve:**
+
+- `internal/api/server_management.go` — the `FORK-ONLY` route block inside
+  `registerManagementRoutes`, plus upstream's `retiredManagementRoutes` /
+  `reservedManagementRouteKeys` / `pluginManagementNoRoute`.
+- `internal/api/server_keeper_contract_test.go` — Keeper contract pins on the
+  legacy routes.
+- `internal/api/server_management_v8_plugin_routes_test.go` — `want` map lists
+  the kept routes; the retired-route probe list must not include them.
+- `internal/api/server_management_identity_test.go`, `internal/api/server_test.go`
+  — retired-path probes use a still-retired route; the legacy usage-queue
+  assertion uses `/v0/management/usage-queue`.
+- `docs/management-api-v8.md` — "Fork-kept legacy routes" table.
+
+**Loss mode:** an upstream merge that takes the plugin-only v0 route table, or
+drops the `FORK-ONLY` block, makes `/v0/management/*` return `404` for the
+keeper and status integrations. Restoring upstream's tests verbatim also
+re-introduces assertions that these kept routes must 404.
+
+**Verify after merge:**
+
+```bash
+grep -n 'FORK-ONLY: keep the legacy /v0/management' internal/api/server_management.go   # expect 1
+grep -c 'mgmt\\.GET("/usage-queue"' internal/api/server_management.go                    # expect 1
+go test ./internal/api/ -run 'TestKeeperContract|TestV0OnlyServesPluginRoutes|TestManagementServerIDAuthentication|TestManagementUsageRequiresManagementAuthAndPopsArray' -count=1
+grep -c 'Fork-kept legacy routes' docs/management-api-v8.md                             # expect 1
+```
+
 - Rebuilding the frontend updates `static/management.html`.
